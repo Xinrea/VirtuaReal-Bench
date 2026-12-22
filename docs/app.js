@@ -801,8 +801,8 @@
     bindEvents();
     try {
       const [lbRes, samplesRes] = await Promise.all([
-        fetch('data/leaderboard.json'),
-        fetch('data/samples.json'),
+        fetch('data/leaderboard.json?v=1.1.2', { cache: 'no-cache' }),
+        fetch('data/samples.json?v=1.1.2', { cache: 'no-cache' }),
       ]);
       if (!lbRes.ok) throw new Error(`HTTP ${lbRes.status}`);
       state.data = await lbRes.json();
