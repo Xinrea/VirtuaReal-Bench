@@ -1,17 +1,31 @@
 [
   {
-    "id": "deepseek-v4.1-flash-1214",
-    "name": "DeepSeek V4.1 Flash 1214",
-    "model_id": "deepseek/deepseek-v4.1-flash-1214",
-    "organization": "DeepSeek",
+    "id": "gpt-6.3-astra",
+    "name": "GPT-6.3 Astra",
+    "model_id": "openai/gpt-6.3-astra",
+    "organization": "OpenAI",
     "type": "model",
     "eval_scope": "full",
     "modalities": ["text", "vision"],
     "eval_date": "2026-12-22",
-    "runner": "OpenRouter (temp=0, reasoning=none)",
-    "report_file": "deepseek_v41_flash_1214_report.json",
-    "preds_file": "deepseek_v41_flash_1214_preds.jsonl",
-    "notes": "Zero-shot evaluation across all 528 text and 235 multimodal items via OpenRouter API."
+    "runner": "OpenRouter (reasoning=minimal)",
+    "report_file": "gpt_63_astra_report.json",
+    "preds_file": "gpt_63_astra_preds.jsonl",
+    "notes": "Zero-shot evaluation across all 528 text and 235 multimodal items via OpenRouter API (mandatory reasoning set to minimal)."
+  },
+  {
+    "id": "claude-opus-5.6",
+    "name": "Claude Opus 5.6",
+    "model_id": "anthropic/claude-opus-5.6",
+    "organization": "Anthropic",
+    "type": "model",
+    "eval_scope": "full",
+    "modalities": ["text", "vision"],
+    "eval_date": "2026-12-22",
+    "runner": "OpenRouter (reasoning=minimal)",
+    "report_file": "claude_opus_56_report.json",
+    "preds_file": "claude_opus_56_preds.jsonl",
+    "notes": "Zero-shot evaluation across all 528 text and 235 multimodal items via OpenRouter API (mandatory reasoning set to minimal)."
   },
   {
     "id": "kimi-k3.1-pro",
@@ -28,20 +42,6 @@
     "notes": "Zero-shot evaluation across all 528 text and 235 multimodal items via OpenRouter API."
   },
   {
-    "id": "deepseek-v4-pro-0813",
-    "name": "DeepSeek V4 Pro 0813",
-    "model_id": "deepseek/deepseek-v4-pro-0813",
-    "organization": "DeepSeek",
-    "type": "model",
-    "eval_scope": "text_only",
-    "modalities": ["text"],
-    "eval_date": "2026-12-22",
-    "runner": "OpenRouter (temp=0, reasoning=none, text-only)",
-    "report_file": "deepseek_v4_pro_0813_report.json",
-    "preds_file": "deepseek_v4_pro_0813_preds.jsonl",
-    "notes": "Text-only model evaluated on the full 528-question text split (100% coverage of all 134 members)."
-  },
-  {
     "id": "gemini-helium",
     "name": "Gemini Helium",
     "model_id": "google/gemini-helium",
@@ -56,6 +56,20 @@
     "notes": "Zero-shot evaluation across all 528 text and 235 multimodal items via OpenRouter API (mandatory reasoning set to minimal)."
   },
   {
+    "id": "deepseek-v4.1-flash-1214",
+    "name": "DeepSeek V4.1 Flash 1214",
+    "model_id": "deepseek/deepseek-v4.1-flash-1214",
+    "organization": "DeepSeek",
+    "type": "model",
+    "eval_scope": "full",
+    "modalities": ["text", "vision"],
+    "eval_date": "2026-12-22",
+    "runner": "OpenRouter (temp=0, reasoning=none)",
+    "report_file": "deepseek_v41_flash_1214_report.json",
+    "preds_file": "deepseek_v41_flash_1214_preds.jsonl",
+    "notes": "Zero-shot evaluation across all 528 text and 235 multimodal items via OpenRouter API."
+  },
+  {
     "id": "glm-5.3-flash",
     "name": "GLM 5.3 Flash",
     "model_id": "z-ai/glm-5.3-flash",
@@ -68,6 +82,20 @@
     "report_file": "glm_53_flash_report.json",
     "preds_file": "glm_53_flash_preds.jsonl",
     "notes": "Zero-shot evaluation across all 528 text and 235 multimodal items via OpenRouter API (mandatory reasoning set to minimal)."
+  },
+  {
+    "id": "deepseek-v4-pro-0813",
+    "name": "DeepSeek V4 Pro 0813",
+    "model_id": "deepseek/deepseek-v4-pro-0813",
+    "organization": "DeepSeek",
+    "type": "model",
+    "eval_scope": "text_only",
+    "modalities": ["text"],
+    "eval_date": "2026-12-22",
+    "runner": "OpenRouter (temp=0, reasoning=none, text-only)",
+    "report_file": "deepseek_v4_pro_0813_report.json",
+    "preds_file": "deepseek_v4_pro_0813_preds.jsonl",
+    "notes": "Text-only model evaluated on the full 528-question text split (100% coverage of all 134 members)."
   },
   {
     "id": "random-baseline",

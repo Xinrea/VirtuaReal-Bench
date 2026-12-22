@@ -4,7 +4,7 @@
     "short_name": "VR-Bench",
     "version": "v1.1",
     "data_cutoff": "2026-12-22",
-    "generated_at": "2026-12-22T11:24:24Z",
+    "generated_at": "2026-12-22T11:37:09Z",
     "repository": "https://github.com/Xinrea/VirtuaReal-Bench",
     "total_questions": 763,
     "total_members": 134,
@@ -359,6 +359,519 @@
       "rank_text": 1
     },
     {
+      "id": "claude-opus-5.6",
+      "name": "Claude Opus 5.6",
+      "model_id": "anthropic/claude-opus-5.6",
+      "organization": "Anthropic",
+      "type": "model",
+      "eval_scope": "full",
+      "modalities": [
+        "text",
+        "vision"
+      ],
+      "eval_date": "2026-12-22",
+      "runner": "OpenRouter (reasoning=minimal)",
+      "notes": "Zero-shot evaluation across all 528 text and 235 multimodal items via OpenRouter API (mandatory reasoning set to minimal).",
+      "overall": {
+        "correct": 329,
+        "answered": 763,
+        "total": 763,
+        "accuracy": 0.4312
+      },
+      "breadth_metrics": {
+        "total_members_tested": 134,
+        "members_with_at_least_1_correct": 126,
+        "member_recall_rate": 0.9403,
+        "members_with_100pct_accuracy": 2,
+        "member_mastery_rate": 0.0149
+      },
+      "breakdown": {
+        "modality": {
+          "multimodal": {
+            "correct": 98,
+            "total": 235,
+            "accuracy": 0.417
+          },
+          "text": {
+            "correct": 231,
+            "total": 528,
+            "accuracy": 0.4375
+          }
+        },
+        "question_type": {
+          "multiple_choice": {
+            "correct": 291,
+            "total": 628,
+            "accuracy": 0.4634
+          },
+          "short_answer": {
+            "correct": 38,
+            "total": 135,
+            "accuracy": 0.2815
+          }
+        },
+        "dimension": {
+          "affiliation_generation": {
+            "correct": 55,
+            "total": 134,
+            "accuracy": 0.4104
+          },
+          "appearance_visual": {
+            "correct": 55,
+            "total": 136,
+            "accuracy": 0.4044
+          },
+          "creator_community": {
+            "correct": 14,
+            "total": 30,
+            "accuracy": 0.4667
+          },
+          "cross_member_reasoning": {
+            "correct": 10,
+            "total": 28,
+            "accuracy": 0.3571
+          },
+          "identity_lore": {
+            "correct": 47,
+            "total": 113,
+            "accuracy": 0.4159
+          },
+          "mm_name_to_grid": {
+            "correct": 15,
+            "total": 33,
+            "accuracy": 0.4545
+          },
+          "mm_tachie_to_affiliation": {
+            "correct": 8,
+            "total": 34,
+            "accuracy": 0.2353
+          },
+          "mm_tachie_to_member": {
+            "correct": 75,
+            "total": 168,
+            "accuracy": 0.4464
+          },
+          "name_mapping": {
+            "correct": 39,
+            "total": 47,
+            "accuracy": 0.8298
+          },
+          "profile_attributes": {
+            "correct": 11,
+            "total": 40,
+            "accuracy": 0.275
+          }
+        },
+        "difficulty": {
+          "easy": {
+            "correct": 107,
+            "total": 214,
+            "accuracy": 0.5
+          },
+          "hard": {
+            "correct": 112,
+            "total": 310,
+            "accuracy": 0.3613
+          },
+          "medium": {
+            "correct": 110,
+            "total": 239,
+            "accuracy": 0.4603
+          }
+        },
+        "target_branch": {
+          "Multi-Branch": {
+            "correct": 2,
+            "total": 3,
+            "accuracy": 0.6667
+          },
+          "VirtuaReal Link": {
+            "correct": 70,
+            "total": 152,
+            "accuracy": 0.4605
+          },
+          "VirtuaReal Project": {
+            "correct": 233,
+            "total": 572,
+            "accuracy": 0.4073
+          },
+          "VirtuaReal Star": {
+            "correct": 24,
+            "total": 36,
+            "accuracy": 0.6667
+          }
+        },
+        "target_status": {
+          "Mixed": {
+            "correct": 6,
+            "total": 16,
+            "accuracy": 0.375
+          },
+          "停止活动": {
+            "correct": 19,
+            "total": 45,
+            "accuracy": 0.4222
+          },
+          "已毕业": {
+            "correct": 132,
+            "total": 331,
+            "accuracy": 0.3988
+          },
+          "已解约": {
+            "correct": 7,
+            "total": 19,
+            "accuracy": 0.3684
+          },
+          "已退出": {
+            "correct": 11,
+            "total": 24,
+            "accuracy": 0.4583
+          },
+          "活动中": {
+            "correct": 154,
+            "total": 328,
+            "accuracy": 0.4695
+          }
+        }
+      },
+      "extended": {
+        "modality_x_type": {
+          "multimodal_mcq": {
+            "correct": 94,
+            "total": 201,
+            "accuracy": 0.4677
+          },
+          "multimodal_qa": {
+            "correct": 4,
+            "total": 34,
+            "accuracy": 0.1176
+          },
+          "text_mcq": {
+            "correct": 197,
+            "total": 427,
+            "accuracy": 0.4614
+          },
+          "text_qa": {
+            "correct": 34,
+            "total": 101,
+            "accuracy": 0.3366
+          }
+        },
+        "debut_year": {
+          "2019": {
+            "correct": 74,
+            "total": 161,
+            "accuracy": 0.4596
+          },
+          "2020": {
+            "correct": 56,
+            "total": 150,
+            "accuracy": 0.3733
+          },
+          "2021": {
+            "correct": 53,
+            "total": 141,
+            "accuracy": 0.3759
+          },
+          "2022": {
+            "correct": 14,
+            "total": 37,
+            "accuracy": 0.3784
+          },
+          "2023": {
+            "correct": 43,
+            "total": 97,
+            "accuracy": 0.4433
+          },
+          "2024": {
+            "correct": 26,
+            "total": 49,
+            "accuracy": 0.5306
+          },
+          "2025": {
+            "correct": 22,
+            "total": 52,
+            "accuracy": 0.4231
+          },
+          "2026": {
+            "correct": 29,
+            "total": 53,
+            "accuracy": 0.5472
+          }
+        },
+        "mastered_members": [
+          "明前奶绿",
+          "鬼间"
+        ],
+        "zero_hit_members": 8
+      },
+      "run_metadata": {
+        "total_prompt_tokens": 314411,
+        "total_completion_tokens": 185448,
+        "api_errors": 0,
+        "elapsed_seconds": 362.37
+      },
+      "rank": 2,
+      "rank_text": 2
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "model_id": "openai/gpt-6.3-astra",
+      "organization": "OpenAI",
+      "type": "model",
+      "eval_scope": "full",
+      "modalities": [
+        "text",
+        "vision"
+      ],
+      "eval_date": "2026-12-22",
+      "runner": "OpenRouter (reasoning=minimal)",
+      "notes": "Zero-shot evaluation across all 528 text and 235 multimodal items via OpenRouter API (mandatory reasoning set to minimal).",
+      "overall": {
+        "correct": 321,
+        "answered": 763,
+        "total": 763,
+        "accuracy": 0.4207
+      },
+      "breadth_metrics": {
+        "total_members_tested": 134,
+        "members_with_at_least_1_correct": 125,
+        "member_recall_rate": 0.9328,
+        "members_with_100pct_accuracy": 3,
+        "member_mastery_rate": 0.0224
+      },
+      "breakdown": {
+        "modality": {
+          "multimodal": {
+            "correct": 100,
+            "total": 235,
+            "accuracy": 0.4255
+          },
+          "text": {
+            "correct": 221,
+            "total": 528,
+            "accuracy": 0.4186
+          }
+        },
+        "question_type": {
+          "multiple_choice": {
+            "correct": 295,
+            "total": 628,
+            "accuracy": 0.4697
+          },
+          "short_answer": {
+            "correct": 26,
+            "total": 135,
+            "accuracy": 0.1926
+          }
+        },
+        "dimension": {
+          "affiliation_generation": {
+            "correct": 51,
+            "total": 134,
+            "accuracy": 0.3806
+          },
+          "appearance_visual": {
+            "correct": 60,
+            "total": 136,
+            "accuracy": 0.4412
+          },
+          "creator_community": {
+            "correct": 13,
+            "total": 30,
+            "accuracy": 0.4333
+          },
+          "cross_member_reasoning": {
+            "correct": 7,
+            "total": 28,
+            "accuracy": 0.25
+          },
+          "identity_lore": {
+            "correct": 47,
+            "total": 113,
+            "accuracy": 0.4159
+          },
+          "mm_name_to_grid": {
+            "correct": 12,
+            "total": 33,
+            "accuracy": 0.3636
+          },
+          "mm_tachie_to_affiliation": {
+            "correct": 12,
+            "total": 34,
+            "accuracy": 0.3529
+          },
+          "mm_tachie_to_member": {
+            "correct": 76,
+            "total": 168,
+            "accuracy": 0.4524
+          },
+          "name_mapping": {
+            "correct": 30,
+            "total": 47,
+            "accuracy": 0.6383
+          },
+          "profile_attributes": {
+            "correct": 13,
+            "total": 40,
+            "accuracy": 0.325
+          }
+        },
+        "difficulty": {
+          "easy": {
+            "correct": 103,
+            "total": 214,
+            "accuracy": 0.4813
+          },
+          "hard": {
+            "correct": 117,
+            "total": 310,
+            "accuracy": 0.3774
+          },
+          "medium": {
+            "correct": 101,
+            "total": 239,
+            "accuracy": 0.4226
+          }
+        },
+        "target_branch": {
+          "Multi-Branch": {
+            "correct": 2,
+            "total": 3,
+            "accuracy": 0.6667
+          },
+          "VirtuaReal Link": {
+            "correct": 76,
+            "total": 152,
+            "accuracy": 0.5
+          },
+          "VirtuaReal Project": {
+            "correct": 222,
+            "total": 572,
+            "accuracy": 0.3881
+          },
+          "VirtuaReal Star": {
+            "correct": 21,
+            "total": 36,
+            "accuracy": 0.5833
+          }
+        },
+        "target_status": {
+          "Mixed": {
+            "correct": 5,
+            "total": 16,
+            "accuracy": 0.3125
+          },
+          "停止活动": {
+            "correct": 19,
+            "total": 45,
+            "accuracy": 0.4222
+          },
+          "已毕业": {
+            "correct": 127,
+            "total": 331,
+            "accuracy": 0.3837
+          },
+          "已解约": {
+            "correct": 7,
+            "total": 19,
+            "accuracy": 0.3684
+          },
+          "已退出": {
+            "correct": 14,
+            "total": 24,
+            "accuracy": 0.5833
+          },
+          "活动中": {
+            "correct": 149,
+            "total": 328,
+            "accuracy": 0.4543
+          }
+        }
+      },
+      "extended": {
+        "modality_x_type": {
+          "multimodal_mcq": {
+            "correct": 98,
+            "total": 201,
+            "accuracy": 0.4876
+          },
+          "multimodal_qa": {
+            "correct": 2,
+            "total": 34,
+            "accuracy": 0.0588
+          },
+          "text_mcq": {
+            "correct": 197,
+            "total": 427,
+            "accuracy": 0.4614
+          },
+          "text_qa": {
+            "correct": 24,
+            "total": 101,
+            "accuracy": 0.2376
+          }
+        },
+        "debut_year": {
+          "2019": {
+            "correct": 82,
+            "total": 161,
+            "accuracy": 0.5093
+          },
+          "2020": {
+            "correct": 53,
+            "total": 150,
+            "accuracy": 0.3533
+          },
+          "2021": {
+            "correct": 55,
+            "total": 141,
+            "accuracy": 0.3901
+          },
+          "2022": {
+            "correct": 13,
+            "total": 37,
+            "accuracy": 0.3514
+          },
+          "2023": {
+            "correct": 36,
+            "total": 97,
+            "accuracy": 0.3711
+          },
+          "2024": {
+            "correct": 26,
+            "total": 49,
+            "accuracy": 0.5306
+          },
+          "2025": {
+            "correct": 20,
+            "total": 52,
+            "accuracy": 0.3846
+          },
+          "2026": {
+            "correct": 26,
+            "total": 53,
+            "accuracy": 0.4906
+          }
+        },
+        "mastered_members": [
+          "泠鸢",
+          "点酥",
+          "罗伊"
+        ],
+        "zero_hit_members": 9
+      },
+      "run_metadata": {
+        "total_prompt_tokens": 236578,
+        "total_completion_tokens": 39748,
+        "api_errors": 0,
+        "elapsed_seconds": 325.44
+      },
+      "rank": 3,
+      "rank_text": 3
+    },
+    {
       "id": "gemini-helium",
       "name": "Gemini Helium",
       "model_id": "google/gemini-helium",
@@ -612,8 +1125,8 @@
         "api_errors": 0,
         "elapsed_seconds": 145.61
       },
-      "rank": 2,
-      "rank_text": 2
+      "rank": 4,
+      "rank_text": 4
     },
     {
       "id": "deepseek-v4.1-flash-1214",
@@ -867,8 +1380,8 @@
         "api_errors": 0,
         "elapsed_seconds": 38.91
       },
-      "rank": 3,
-      "rank_text": 3
+      "rank": 5,
+      "rank_text": 5
     },
     {
       "id": "glm-5.3-flash",
@@ -1120,8 +1633,8 @@
         "api_errors": 0,
         "elapsed_seconds": 124.36
       },
-      "rank": 4,
-      "rank_text": 5
+      "rank": 6,
+      "rank_text": 7
     },
     {
       "id": "deepseek-v4-pro-0813",
@@ -1346,7 +1859,7 @@
         "elapsed_seconds": 162.62
       },
       "rank": null,
-      "rank_text": 4
+      "rank_text": 6
     },
     {
       "id": "random-baseline",

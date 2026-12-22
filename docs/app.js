@@ -800,9 +800,10 @@
   async function init() {
     bindEvents();
     try {
+      const bust = Date.now();
       const [lbRes, samplesRes] = await Promise.all([
-        fetch('data/leaderboard.json?v=1.1.2', { cache: 'no-cache' }),
-        fetch('data/samples.json?v=1.1.2', { cache: 'no-cache' }),
+        fetch(`data/leaderboard.json?t=${bust}`, { cache: 'no-cache' }),
+        fetch(`data/samples.json?t=${bust}`, { cache: 'no-cache' }),
       ]);
       if (!lbRes.ok) throw new Error(`HTTP ${lbRes.status}`);
       state.data = await lbRes.json();
