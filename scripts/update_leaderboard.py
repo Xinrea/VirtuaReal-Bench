@@ -130,7 +130,8 @@ def compute_extended_metrics(bench_items, preds_by_id, members_by_id):
     debut_years = defaultdict(lambda: [0, 0])
     member_stats = defaultdict(lambda: [0, 0])
 
-    for item in bench_items:
+    eval_items = [it for it in bench_items if it["id"] in preds_by_id]
+    for item in eval_items:
         pred = preds_by_id.get(item["id"])
         ok = score_item(item, pred)
         mod = item.get("modality") or "text"
@@ -185,10 +186,9 @@ def compute_extended_metrics(bench_items, preds_by_id, members_by_id):
     }
 
 
-def build_samples(bench_items, primary_preds_by_id):
+def build_samples(bench_items, entries, all_preds_by_model):
     """Select curated representative samples across all dimensions & modalities."""
     os.makedirs(DOCS_SAMPLES_IMG_DIR, exist_ok=True)
-    # Remove stale files
     for fname in os.listdir(DOCS_SAMPLES_IMG_DIR):
         os.remove(os.path.join(DOCS_SAMPLES_IMG_DIR, fname))
 
@@ -197,8 +197,6 @@ def build_samples(bench_items, primary_preds_by_id):
         by_dim[item["dimension"]].append(item)
 
     selected = []
-    # Pick curated diverse items:
-    # 1. Multimodal samples (4 items: tachie_to_member MCQ, tachie_to_member QA, tachie_to_affiliation, name_to_grid)
     mm_tachie = by_dim["mm_tachie_to_member"]
     mm_tachie_mcq = next((x for x in mm_tachie if x["question_type"] == "multiple_choice" and x["difficulty"] == "easy"), mm_tachie[0])
     mm_tachie_qa = next((x for x in mm_tachie if x["question_type"] == "short_answer"), None)
@@ -209,7 +207,6 @@ def build_samples(bench_items, primary_preds_by_id):
         if cand:
             selected.append(cand)
 
-    # 2. Text samples across all 7 dimensions (mix of MCQ and QA, Easy/Medium/Hard)
     text_plan = [
         ("affiliation_generation", "multiple_choice"),
         ("appearance_visual", "multiple_choice"),
@@ -226,11 +223,11 @@ def build_samples(bench_items, primary_preds_by_id):
         if not pool:
             pool = [x for x in by_dim[dim] if x["id"] not in seen_ids]
         if pool:
-            # Pick a representative item near the middle for variety
             chosen = pool[len(pool) // 3]
             selected.append(chosen)
             seen_ids.add(chosen["id"])
 
+    model_entries = [e for e in entries if e["type"] == "model"]
     out_samples = []
     for item in selected:
         sample_img = None
@@ -241,7 +238,18 @@ def build_samples(bench_items, primary_preds_by_id):
                 shutil.copy2(src, os.path.join(DOCS_SAMPLES_IMG_DIR, dst_name))
                 sample_img = f"assets/samples/{dst_name}"
 
-        pred = primary_preds_by_id.get(item["id"])
+        model_preds = []
+        for e in model_entries:
+            pmap = all_preds_by_model.get(e["id"], {})
+            if item["id"] in pmap:
+                p = pmap[item["id"]]
+                model_preds.append({
+                    "model_id": e["id"],
+                    "model_name": e["name"],
+                    "prediction": p,
+                    "correct": score_item(item, p),
+                })
+
         sample_obj = {
             "id": item["id"],
             "modality": item.get("modality", "text"),
@@ -259,9 +267,7 @@ def build_samples(bench_items, primary_preds_by_id):
             "acceptable_answers": item.get("acceptable_answers"),
             "explanation": item.get("explanation"),
             "image_path": sample_img,
-            "reference_model_name": "DeepSeek V4.1 Flash 1214",
-            "reference_prediction": pred,
-            "reference_correct": score_item(item, pred) if pred is not None else None,
+            "model_predictions": model_preds,
         }
         out_samples.append(sample_obj)
 
@@ -277,14 +283,12 @@ def main():
 
     ensure_random_baseline(bench_items)
 
-    # Load model metadata registry
     registry = []
     if os.path.exists(META_PATH):
         with open(META_PATH, encoding="utf-8") as f:
             registry = json.load(f)
 
     registered_reports = {m["report_file"] for m in registry if m.get("report_file")}
-    # Auto-discover any extra *_report.json files in results/
     for fname in sorted(os.listdir(RESULTS_DIR)):
         if fname.endswith("_report.json") and fname not in registered_reports:
             slug = fname[: -len("_report.json")]
@@ -304,7 +308,7 @@ def main():
             })
 
     entries = []
-    primary_preds_by_id = {}
+    all_preds_by_model = {}
 
     for meta in registry:
         report_path = os.path.join(RESULTS_DIR, meta["report_file"])
@@ -320,11 +324,12 @@ def main():
             if os.path.exists(preds_path):
                 for rec in load_jsonl(preds_path):
                     preds_by_id[rec["id"]] = rec.get("prediction")
-                if meta["id"] == "deepseek-v4.1-flash-1214":
-                    primary_preds_by_id = preds_by_id
+                all_preds_by_model[meta["id"]] = preds_by_id
 
         extended = compute_extended_metrics(bench_items, preds_by_id, members_by_id) if preds_by_id else None
         run_meta = report.get("run_metadata") or {}
+        has_mm = "multimodal" in (report.get("breakdown", {}).get("modality") or {})
+        eval_scope = meta.get("eval_scope") or ("full" if has_mm else "text_only")
 
         entry = {
             "id": meta["id"],
@@ -332,7 +337,8 @@ def main():
             "model_id": meta.get("model_id") or run_meta.get("model") or meta["id"],
             "organization": meta.get("organization", "Unknown"),
             "type": meta.get("type", "model"),
-            "modalities": meta.get("modalities", ["text", "vision"]),
+            "eval_scope": eval_scope,
+            "modalities": meta.get("modalities", ["text", "vision"] if has_mm else ["text"]),
             "eval_date": meta.get("eval_date", ""),
             "runner": meta.get("runner", ""),
             "notes": meta.get("notes", ""),
@@ -349,17 +355,32 @@ def main():
         }
         entries.append(entry)
 
-    # Sort models by overall accuracy descending (models first or purely by score; keep rank only for non-baselines)
-    entries.sort(key=lambda e: (e["overall"]["accuracy"], e["breadth_metrics"]["member_recall_rate"]), reverse=True)
-    rank = 1
+    # Sort full-suite models first by overall accuracy, then text-only models by text accuracy, then baselines
+    def sort_key(e):
+        tier = 2 if (e["type"] == "model" and e["eval_scope"] == "full") else (1 if e["type"] == "model" else 0)
+        return (tier, e["overall"]["accuracy"], e["breadth_metrics"]["member_recall_rate"])
+
+    entries.sort(key=sort_key, reverse=True)
+
+    # Assign overall rank (full-suite models only) and text rank (all models)
+    full_rank = 1
     for e in entries:
-        if e["type"] == "model":
-            e["rank"] = rank
-            rank += 1
+        if e["type"] == "model" and e["eval_scope"] == "full":
+            e["rank"] = full_rank
+            full_rank += 1
         else:
             e["rank"] = None
 
-    # Dataset statistics
+    text_models = [e for e in entries if e["type"] == "model" and e["breakdown"]["modality"].get("text")]
+    text_models.sort(
+        key=lambda e: (e["breakdown"]["modality"]["text"]["accuracy"], e["breadth_metrics"]["member_recall_rate"]),
+        reverse=True,
+    )
+    for idx, e in enumerate(text_models, start=1):
+        e["rank_text"] = idx
+    for e in entries:
+        e.setdefault("rank_text", None)
+
     branch_counts = Counter(m["branch"] for m in members)
     status_counts = Counter(m["status"] for m in members)
     dim_counts = Counter(it["dimension"] for it in bench_items)
@@ -395,7 +416,7 @@ def main():
     with open(lb_out, "w", encoding="utf-8") as f:
         json.dump(leaderboard_payload, f, ensure_ascii=False, indent=2)
 
-    samples = build_samples(bench_items, primary_preds_by_id)
+    samples = build_samples(bench_items, entries, all_preds_by_model)
     samples_out = os.path.join(DOCS_DATA_DIR, "samples.json")
     with open(samples_out, "w", encoding="utf-8") as f:
         json.dump({"samples": samples}, f, ensure_ascii=False, indent=2)
@@ -403,13 +424,16 @@ def main():
     print(f"Wrote {lb_out} ({len(entries)} entries)")
     print(f"Wrote {samples_out} ({len(samples)} samples)")
     for e in entries:
+        mm_acc = e["breakdown"]["modality"].get("multimodal", {}).get("accuracy")
+        mm_str = f"{mm_acc*100:5.2f}%" if mm_acc is not None else "  N/A "
+        txt_acc = e["breakdown"]["modality"]["text"]["accuracy"]
+        scope_tag = "full" if e["eval_scope"] == "full" else "text"
         print(
-            f"  [{e['type']:8s}] {e['name']:28s} | Overall {e['overall']['accuracy']*100:5.2f}% | "
-            f"Text {e['breakdown']['modality']['text']['accuracy']*100:5.2f}% | "
-            f"MM {e['breakdown']['modality']['multimodal']['accuracy']*100:5.2f}% | "
-            f"Recall {e['breadth_metrics']['member_recall_rate']*100:5.2f}%"
+            f"  [{e['type']:8s}|{scope_tag:4s}] {e['name']:26s} | Overall {e['overall']['accuracy']*100:5.2f}% ({e['overall']['total']:3d}) | "
+            f"Text {txt_acc*100:5.2f}% | MM {mm_str} | Recall {e['breadth_metrics']['member_recall_rate']*100:5.2f}%"
         )
 
 
 if __name__ == "__main__":
     main()
+

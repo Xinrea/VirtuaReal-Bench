@@ -1,11 +1,11 @@
 # VirtuaReal-Bench (VR-Bench)
 
-[![Leaderboard](https://img.shields.io/badge/Leaderboard-GitHub%20Pages-1e4fd6)](https://xinrea.github.io/VirtuaReal-Bench/)
+[![Leaderboard](https://img.shields.io/badge/Leaderboard-GitHub%20Pages-1e4fd6)](https://xinrea.cn/VirtuaReal-Bench/)
 [![Version](https://img.shields.io/badge/Version-v1.1-141416)](https://github.com/Xinrea/VirtuaReal-Bench)
 [![Members](https://img.shields.io/badge/Coverage-134%2F134%20(100%25)-0d7a6f)](data/virtuareal_members.json)
 [![Questions](https://img.shields.io/badge/Questions-763%20(528%20Text%20%2B%20235%20MM)-b45309)](benchmark/virtuareal_bench_full.jsonl)
 
-> **在线排行榜（GitHub Pages）**：https://xinrea.github.io/VirtuaReal-Bench/  
+> **在线排行榜（GitHub Pages）**：https://xinrea.cn/VirtuaReal-Bench/  
 > **数据截至时间**：**2026-12-22**  
 > **覆盖范围**：**VirtuaReal 全部 134 位成员（100% 全员覆盖）**，涵盖 VirtuaReal Project（1–28 期生，100 人）、VirtuaReal Star（6 人）与 VirtuaReal Link（28 人，含超V学园、登乐V计划、JRM Project、四禧丸子及 2025 年底加入的明前奶绿），囊括全部在籍及历史毕业、停止活动、退出与解约成员。
 
@@ -15,11 +15,15 @@
 
 ## 排行榜概览（Leaderboard Snapshot）
 
-完整交互式榜单（含 10 维度对比、2019–2026 出道年份曲线与真题样例预览）请访问：👉 **[https://xinrea.github.io/VirtuaReal-Bench/](https://xinrea.github.io/VirtuaReal-Bench/)**
+完整交互式榜单（含 10 维度对比、2019–2026 出道年份曲线与真题多模型作答预览）请访问：👉 **[https://xinrea.cn/VirtuaReal-Bench/](https://xinrea.cn/VirtuaReal-Bench/)**
 
-| Rank | Model | Overall (763) | Text (528) | Multimodal (235) | MCQ (628) | Short-Answer (135) | Member Recall (134) | Member Mastery (134) |
+| Rank | Model | Overall (763) | Text (528) | Multimodal (235) | MCQ | Short-Answer | Member Recall (134) | Member Mastery (134) |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1** | **DeepSeek V4.1 Flash 1214** (`deepseek/deepseek-v4.1-flash-1214`) | **35.52%** (271/763) | 36.55% | 33.19% | 39.65% | 16.30% | **89.55%** (120/134) | 0.75% (1/134) |
+| **1** | **Kimi K3.1 Pro** (`moonshotai/kimi-k3.1-pro`) | **61.34%** (468/763) | **56.82%** | **71.49%** | 65.29% | **42.96%** | **97.76%** (131/134) | **5.22%** (7/134) |
+| **2** | **Gemini Helium** (`google/gemini-helium`) | **40.50%** (309/763) | 41.10% | 39.15% | 44.43% | 22.22% | 92.54% (124/134) | 2.24% (3/134) |
+| **3** | **DeepSeek V4.1 Flash 1214** (`deepseek/deepseek-v4.1-flash-1214`) | **35.52%** (271/763) | 36.55% | 33.19% | 39.65% | 16.30% | 89.55% (120/134) | 0.75% (1/134) |
+| **4** | **GLM 5.3 Flash** (`z-ai/glm-5.3-flash`) | **32.11%** (245/763) | 32.77% | 30.64% | 37.10% | 8.89% | 89.55% (120/134) | 0.00% (0/134) |
+| `T` | **DeepSeek V4 Pro 0813** (`deepseek/deepseek-v4-pro-0813`, Text-only) | 34.09% *(528)* | 34.09% | N/A | 34.66% | 31.68% | 80.60% (108/134) | 1.49% (2/134) |
 | — | Random Baseline (`seed=42`) | 19.53% (149/763) | 19.13% | 20.43% | 23.73% | 0.00% | 73.13% (98/134) | 0.00% (0/134) |
 
 ---

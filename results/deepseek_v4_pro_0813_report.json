@@ -1,0 +1,154 @@
+{
+  "overall": {
+    "correct": 180,
+    "answered": 528,
+    "total": 528,
+    "accuracy": 0.3409
+  },
+  "breadth_metrics": {
+    "total_members_tested": 134,
+    "members_with_at_least_1_correct": 108,
+    "member_recall_rate": 0.806,
+    "members_with_100pct_accuracy": 2,
+    "member_mastery_rate": 0.0149
+  },
+  "breakdown": {
+    "modality": {
+      "text": {
+        "correct": 180,
+        "total": 528,
+        "accuracy": 0.3409
+      }
+    },
+    "question_type": {
+      "multiple_choice": {
+        "correct": 148,
+        "total": 427,
+        "accuracy": 0.3466
+      },
+      "short_answer": {
+        "correct": 32,
+        "total": 101,
+        "accuracy": 0.3168
+      }
+    },
+    "dimension": {
+      "affiliation_generation": {
+        "correct": 44,
+        "total": 134,
+        "accuracy": 0.3284
+      },
+      "appearance_visual": {
+        "correct": 43,
+        "total": 136,
+        "accuracy": 0.3162
+      },
+      "creator_community": {
+        "correct": 8,
+        "total": 30,
+        "accuracy": 0.2667
+      },
+      "cross_member_reasoning": {
+        "correct": 6,
+        "total": 28,
+        "accuracy": 0.2143
+      },
+      "identity_lore": {
+        "correct": 30,
+        "total": 113,
+        "accuracy": 0.2655
+      },
+      "name_mapping": {
+        "correct": 36,
+        "total": 47,
+        "accuracy": 0.766
+      },
+      "profile_attributes": {
+        "correct": 13,
+        "total": 40,
+        "accuracy": 0.325
+      }
+    },
+    "difficulty": {
+      "easy": {
+        "correct": 59,
+        "total": 149,
+        "accuracy": 0.396
+      },
+      "hard": {
+        "correct": 69,
+        "total": 214,
+        "accuracy": 0.3224
+      },
+      "medium": {
+        "correct": 52,
+        "total": 165,
+        "accuracy": 0.3152
+      }
+    },
+    "target_branch": {
+      "Multi-Branch": {
+        "correct": 0,
+        "total": 3,
+        "accuracy": 0.0
+      },
+      "VirtuaReal Link": {
+        "correct": 45,
+        "total": 103,
+        "accuracy": 0.4369
+      },
+      "VirtuaReal Project": {
+        "correct": 123,
+        "total": 397,
+        "accuracy": 0.3098
+      },
+      "VirtuaReal Star": {
+        "correct": 12,
+        "total": 25,
+        "accuracy": 0.48
+      }
+    },
+    "target_status": {
+      "Mixed": {
+        "correct": 3,
+        "total": 16,
+        "accuracy": 0.1875
+      },
+      "停止活动": {
+        "correct": 9,
+        "total": 30,
+        "accuracy": 0.3
+      },
+      "已毕业": {
+        "correct": 67,
+        "total": 223,
+        "accuracy": 0.3004
+      },
+      "已解约": {
+        "correct": 6,
+        "total": 13,
+        "accuracy": 0.4615
+      },
+      "已退出": {
+        "correct": 10,
+        "total": 17,
+        "accuracy": 0.5882
+      },
+      "活动中": {
+        "correct": 85,
+        "total": 229,
+        "accuracy": 0.3712
+      }
+    }
+  },
+  "run_metadata": {
+    "model": "deepseek/deepseek-v4-pro-0813",
+    "benchmark": "benchmark/virtuareal_bench.jsonl",
+    "reasoning_effort": "none",
+    "max_tokens": 64,
+    "total_prompt_tokens": 85881,
+    "total_completion_tokens": 1311,
+    "api_errors": 0,
+    "elapsed_seconds": 162.62
+  }
+}

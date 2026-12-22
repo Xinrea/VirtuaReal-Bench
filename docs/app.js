@@ -44,14 +44,21 @@
       .replace(/'/g, '&#39;');
   }
 
+  function isTextOnly(entry) {
+    return entry.eval_scope === 'text_only' || !entry.breakdown?.modality?.multimodal;
+  }
+
   function getMetricValue(entry, key) {
     switch (key) {
       case 'rank':
-        return entry.rank ?? 999999;
+        if (state.view === 'text') return entry.rank_text ?? 999999;
+        return entry.rank ?? (entry.type === 'model' ? 500000 : 999999);
       case 'name':
         return entry.name.toLowerCase();
       case 'overall':
-        return entry.overall?.accuracy ?? -1;
+        // In Overall view, keep full-suite (763) models above text-only (528) models so partial evaluation does not distort full ranking
+        if (isTextOnly(entry)) return (entry.overall?.accuracy ?? 0) - 2;
+        return entry.overall?.accuracy ?? -3;
       case 'text':
         return entry.breakdown?.modality?.text?.accuracy ?? -1;
       case 'multimodal':
@@ -92,6 +99,9 @@
       } else {
         cmp = va - vb;
       }
+      if (cmp === 0) {
+        cmp = (a.breadth_metrics?.member_recall_rate ?? 0) - (b.breadth_metrics?.member_recall_rate ?? 0);
+      }
       return state.sortDir === 'asc' ? cmp : -cmp;
     });
     return list;
@@ -126,7 +136,6 @@
     const tbody = document.getElementById('leaderboard-tbody');
     const entries = getFilteredEntries();
 
-    // Update column sort indicators
     document.querySelectorAll('#leaderboard-table thead th[data-sort]').forEach((th) => {
       const key = th.dataset.sort;
       th.classList.remove('is-sorted-asc', 'is-sorted-desc');
@@ -146,20 +155,37 @@
 
     const activeViewCol = VIEW_DEFAULT_SORT[state.view];
 
+    // Compute dynamic visible rank for active view
+    let dynamicRank = 0;
+
     tbody.innerHTML = entries
       .map((e) => {
         const isBaseline = e.type === 'baseline';
+        const textOnly = isTextOnly(e);
         const isSelected = e.id === state.selectedModelId;
-        const rowClass = [isBaseline ? 'is-baseline' : '', isSelected ? 'is-selected' : '']
+        const rowClass = [
+          isBaseline ? 'is-baseline' : '',
+          isSelected ? 'is-selected' : '',
+        ]
           .filter(Boolean)
           .join(' ');
 
-        const rankHtml = isBaseline
-          ? '<span class="rank-badge rank-baseline" title="参考基线">—</span>'
-          : `<span class="rank-badge ${e.rank === 1 ? 'rank-1' : ''}">${e.rank}</span>`;
+        let rankHtml = '<span class="rank-badge rank-baseline" title="参考基线">—</span>';
+        if (!isBaseline) {
+          const ineligible = (state.view === 'overall' || state.view === 'multimodal') && textOnly;
+          if (ineligible) {
+            rankHtml = '<span class="rank-badge rank-textonly" title="纯文本模型（仅评测 528 文本题，切换至「纯文本」标签查看完整排名）">T</span>';
+          } else {
+            dynamicRank += 1;
+            const rankCls = dynamicRank === 1 ? 'rank-1' : dynamicRank === 2 ? 'rank-2' : dynamicRank === 3 ? 'rank-3' : '';
+            rankHtml = `<span class="rank-badge ${rankCls}">${dynamicRank}</span>`;
+          }
+        }
 
         const typeBadge = isBaseline
           ? '<span class="badge badge-baseline">Baseline</span>'
+          : textOnly
+          ? '<span class="badge badge-textonly">Text-only</span>'
           : '<span class="badge badge-model">Model</span>';
 
         const modBadges = (e.modalities || [])
@@ -172,10 +198,31 @@
 
         const ov = e.overall;
         const txt = e.breakdown.modality.text;
-        const mm = e.breakdown.modality.multimodal;
+        const mm = e.breakdown.modality.multimodal || null;
         const mcq = e.breakdown.question_type.multiple_choice;
         const qa = e.breakdown.question_type.short_answer;
         const br = e.breadth_metrics;
+
+        const overallCell = textOnly
+          ? `<div class="score-primary">
+               <span class="score-val" style="color:var(--ink-2)">${fmtPct(ov.accuracy)}</span>
+               <span class="score-sub">仅文本 ${ov.correct}/${ov.total}</span>
+             </div>`
+          : `<div class="score-primary">
+               <span class="score-val ${!isBaseline ? 'is-accent' : ''}">${fmtPct(ov.accuracy)}</span>
+               <div class="micro-bar"><div class="micro-bar-fill" style="width:${(ov.accuracy * 100).toFixed(1)}%"></div></div>
+               <span class="score-sub">${ov.correct}/${ov.total}</span>
+             </div>`;
+
+        const mmCell = mm
+          ? `<div class="score-primary">
+               <span class="score-val ${!isBaseline ? 'is-mm' : ''}">${fmtPct(mm.accuracy)}</span>
+               <span class="score-sub">${mm.correct}/${mm.total}</span>
+             </div>`
+          : `<div class="score-primary">
+               <span class="score-val" style="color:var(--ink-3);font-weight:500;">N/A</span>
+               <span class="score-sub">纯文本模型</span>
+             </div>`;
 
         return `
           <tr class="${rowClass}" data-model-id="${esc(e.id)}">
@@ -195,11 +242,7 @@
               </div>
             </td>
             <td class="col-num ${activeViewCol === 'overall' ? 'col-highlight' : ''}">
-              <div class="score-primary">
-                <span class="score-val ${!isBaseline ? 'is-accent' : ''}">${fmtPct(ov.accuracy)}</span>
-                <div class="micro-bar"><div class="micro-bar-fill" style="width:${(ov.accuracy * 100).toFixed(1)}%"></div></div>
-                <span class="score-sub">${ov.correct}/${ov.total}</span>
-              </div>
+              ${overallCell}
             </td>
             <td class="col-num ${activeViewCol === 'text' ? 'col-highlight' : ''}">
               <div class="score-primary">
@@ -208,10 +251,7 @@
               </div>
             </td>
             <td class="col-num ${activeViewCol === 'multimodal' ? 'col-highlight' : ''}">
-              <div class="score-primary">
-                <span class="score-val ${!isBaseline ? 'is-mm' : ''}">${fmtPct(mm.accuracy)}</span>
-                <span class="score-sub">${mm.correct}/${mm.total}</span>
-              </div>
+              ${mmCell}
             </td>
             <td class="col-num">
               <div class="score-primary">
@@ -247,7 +287,7 @@
   function populateModelSelect() {
     const sel = document.getElementById('analysis-model-select');
     sel.innerHTML = state.data.entries
-      .map((e) => `<option value="${esc(e.id)}">${esc(e.name)}</option>`)
+      .map((e) => `<option value="${esc(e.id)}">${esc(e.name)}${isTextOnly(e) ? ' (Text-only)' : ''}</option>`)
       .join('');
     sel.value = state.selectedModelId;
   }
@@ -256,15 +296,19 @@
     const entry = getSelectedEntry();
     if (!entry) return;
     const baseline = getBaselineEntry();
+    const textOnly = isTextOnly(entry);
     const showBase = state.compareBaseline && baseline && baseline.id !== entry.id;
 
     document.getElementById('baseline-tick-legend').style.display = showBase ? 'inline-flex' : 'none';
 
-    // Summary bar
     const rm = entry.run_metadata || {};
-    const deltaHtml = showBase
-      ? `<span>相对随机基线 <strong style="color:var(--accent-text)">+${((entry.overall.accuracy - baseline.overall.accuracy) * 100).toFixed(2)} pp</strong></span>`
-      : '';
+    const baseRefAcc = textOnly
+      ? baseline?.breakdown?.modality?.text?.accuracy
+      : baseline?.overall?.accuracy;
+    const deltaHtml =
+      showBase && typeof baseRefAcc === 'number'
+        ? `<span>相对随机基线 <strong style="color:var(--accent-text)">+${((entry.overall.accuracy - baseRefAcc) * 100).toFixed(2)} pp</strong></span>`
+        : '';
     const tokensHtml =
       rm.total_prompt_tokens > 0
         ? `<span>Token 消耗 <strong>${fmtInt(rm.total_prompt_tokens)} in / ${fmtInt(rm.total_completion_tokens)} out</strong></span>`
@@ -278,17 +322,16 @@
       <div class="summary-left">
         <span class="summary-title">${esc(entry.name)}</span>
         <span class="model-id-text" style="color:var(--ink-3)">${esc(entry.model_id)}</span>
-        <span class="badge ${entry.type === 'baseline' ? 'badge-baseline' : 'badge-model'}">${esc(entry.runner || entry.organization)}</span>
+        <span class="badge ${entry.type === 'baseline' ? 'badge-baseline' : textOnly ? 'badge-textonly' : 'badge-model'}">${esc(entry.runner || entry.organization)}</span>
       </div>
       <div class="summary-stats">
-        <span>综合 <strong>${fmtPct(entry.overall.accuracy)}</strong> (${entry.overall.correct}/${entry.overall.total})</span>
+        <span>${textOnly ? '纯文本' : '综合'} <strong>${fmtPct(entry.overall.accuracy)}</strong> (${entry.overall.correct}/${entry.overall.total})</span>
         ${deltaHtml}
         ${tokensHtml}
         ${speedHtml}
       </div>
     `;
 
-    // 10-Dimension Bars
     const dimMeta = state.data.benchmark.dimensions;
     const dimBreakdown = entry.breakdown.dimension || {};
     const baseDims = baseline?.breakdown?.dimension || {};
@@ -298,12 +341,21 @@
       .sort((a, b) => (dimBreakdown[b]?.accuracy ?? 0) - (dimBreakdown[a]?.accuracy ?? 0));
     const mmDims = Object.keys(dimMeta)
       .filter((k) => dimMeta[k].modality === 'multimodal')
-      .sort((a, b) => (dimBreakdown[b]?.accuracy ?? 0) - (dimBreakdown[a]?.accuracy ?? 0));
+      .sort((a, b) => (dimBreakdown[b]?.accuracy ?? -1) - (dimBreakdown[a]?.accuracy ?? -1));
 
     const renderGroup = (title, keys, isMM) => {
       const rows = keys
         .map((k) => {
-          const stat = dimBreakdown[k] || { correct: 0, total: 0, accuracy: 0 };
+          const stat = dimBreakdown[k];
+          if (!stat) {
+            return `
+              <div class="dim-row">
+                <div class="dim-name" title="${esc(dimMeta[k].label_en)}">${esc(dimMeta[k].label_zh)}</div>
+                <div class="dim-bar-track"><div class="dim-bar-fill" style="width:0%"></div></div>
+                <div class="dim-val" style="color:var(--ink-3)">N/A<span>未测</span></div>
+              </div>
+            `;
+          }
           const bStat = baseDims[k];
           const pct = Math.min(100, Math.max(0, stat.accuracy * 100));
           const tick =
@@ -327,12 +379,10 @@
 
     document.getElementById('dimension-bars').innerHTML =
       renderGroup('纯文本知识维度 (7 项)', textDims, false) +
-      renderGroup('多模态视觉维度 (3 项)', mmDims, true);
+      renderGroup(textOnly ? '多模态视觉维度 (3 项 · 纯文本模型未测)' : '多模态视觉维度 (3 项)', mmDims, true);
 
-    // Debut-Year SVG Chart
     renderDebutYearChart(entry, showBase ? baseline : null);
 
-    // 4 Subsplit Cards
     const modType = entry.extended?.modality_x_type || {};
     const diff = entry.breakdown.difficulty || {};
     const branch = entry.breakdown.target_branch || {};
@@ -346,7 +396,7 @@
             ([label, stat]) => `
           <div class="mini-stat-row">
             <span class="mini-stat-label">${esc(label)}</span>
-            <span class="mini-stat-val">${fmtPct(stat.accuracy)}<span class="mini-stat-count">${stat.correct}/${stat.total}</span></span>
+            <span class="mini-stat-val">${stat ? fmtPct(stat.accuracy) : 'N/A'}${stat ? `<span class="mini-stat-count">${stat.correct}/${stat.total}</span>` : ''}</span>
           </div>
         `
           )
@@ -354,9 +404,10 @@
       </div>
     `;
 
-    const modTypeRows = ['text_mcq', 'text_qa', 'multimodal_mcq', 'multimodal_qa']
-      .filter((k) => modType[k])
-      .map((k) => [SUBSPLIT_LABELS[k] || k, modType[k]]);
+    const modTypeRows = ['text_mcq', 'text_qa', 'multimodal_mcq', 'multimodal_qa'].map((k) => [
+      SUBSPLIT_LABELS[k] || k,
+      modType[k] || null,
+    ]);
 
     const diffRows = ['easy', 'medium', 'hard']
       .filter((k) => diff[k])
@@ -402,7 +453,7 @@
       ...years.map((y) => yearMap[y].accuracy),
       ...years.map((y) => baseYearMap[y]?.accuracy ?? 0)
     );
-    const yCeil = Math.ceil(maxAcc * 10) / 10; // e.g., 0.6 or 0.7
+    const yCeil = Math.min(1.0, Math.ceil((maxAcc + 0.05) * 5) / 5);
 
     const slotW = plotW / years.length;
     const barW = Math.min(34, slotW * 0.56);
@@ -503,14 +554,27 @@
              </ul>`
           : '';
 
-        const predBadge =
-          s.reference_prediction !== undefined && s.reference_prediction !== null
-            ? `<p>
-                 <strong>${esc(s.reference_model_name)} 作答：</strong>
-                 <span class="mono">${esc(s.reference_prediction || '(空)')}</span>
-                 <span class="pred-status ${s.reference_correct ? 'is-ok' : 'is-err'}">${s.reference_correct ? '正确 ✓' : '错误 ✗'}</span>
-               </p>`
-            : '';
+        let predsHtml = '';
+        if (Array.isArray(s.model_predictions) && s.model_predictions.length) {
+          const itemsHtml = s.model_predictions
+            .map(
+              (mp) => `
+              <div class="sample-pred-row">
+                <span class="sample-pred-model">${esc(mp.model_name)}</span>
+                <span class="sample-pred-val mono">${esc(mp.prediction || '(空)')}</span>
+                <span class="pred-status ${mp.correct ? 'is-ok' : 'is-err'}">${mp.correct ? '✓' : '✗'}</span>
+              </div>
+            `
+            )
+            .join('');
+          predsHtml = `<div class="sample-preds-list"><div class="sample-preds-title">各模型实测作答：</div>${itemsHtml}</div>`;
+        } else if (s.reference_prediction !== undefined && s.reference_prediction !== null) {
+          predsHtml = `<p>
+            <strong>${esc(s.reference_model_name)} 作答：</strong>
+            <span class="mono">${esc(s.reference_prediction || '(空)')}</span>
+            <span class="pred-status ${s.reference_correct ? 'is-ok' : 'is-err'}">${s.reference_correct ? '正确 ✓' : '错误 ✗'}</span>
+          </p>`;
+        }
 
         const answerDisplay =
           s.question_type === 'multiple_choice' && s.answer_text && s.answer_text !== s.answer
@@ -532,13 +596,13 @@
             <p class="sample-q">${esc(s.question)}</p>
             ${optsHtml}
             <div class="sample-actions">
-              <button type="button" class="reveal-toggle" aria-expanded="false">查看标准答案与解析</button>
+              <button type="button" class="reveal-toggle" aria-expanded="false">查看标准答案与模型作答</button>
               <span class="score-sub">${esc(s.target_branch || '')}</span>
             </div>
             <div class="sample-answer-box" hidden>
               <p><strong>标准答案：</strong><span class="mono">${esc(answerDisplay)}</span></p>
               <p><strong>解析：</strong>${esc(s.explanation || '—')}</p>
-              ${predBadge}
+              ${predsHtml}
             </div>
           </article>
         `;
@@ -549,11 +613,13 @@
   function exportCSV() {
     const entries = getFilteredEntries();
     const header = [
-      'Rank',
+      'Rank_Overall',
+      'Rank_Text',
       'Name',
       'Model_ID',
       'Organization',
       'Type',
+      'Scope',
       'Overall_Acc',
       'Text_Acc',
       'Multimodal_Acc',
@@ -563,21 +629,26 @@
       'Member_Mastery',
       'Eval_Date',
     ];
-    const rows = entries.map((e) => [
-      e.rank ?? '',
-      `"${e.name.replace(/"/g, '""')}"`,
-      e.model_id,
-      e.organization,
-      e.type,
-      (e.overall.accuracy * 100).toFixed(2),
-      (e.breakdown.modality.text.accuracy * 100).toFixed(2),
-      (e.breakdown.modality.multimodal.accuracy * 100).toFixed(2),
-      (e.breakdown.question_type.multiple_choice.accuracy * 100).toFixed(2),
-      (e.breakdown.question_type.short_answer.accuracy * 100).toFixed(2),
-      (e.breadth_metrics.member_recall_rate * 100).toFixed(2),
-      (e.breadth_metrics.member_mastery_rate * 100).toFixed(2),
-      e.eval_date,
-    ]);
+    const rows = entries.map((e) => {
+      const mm = e.breakdown.modality.multimodal;
+      return [
+        e.rank ?? '',
+        e.rank_text ?? '',
+        `"${e.name.replace(/"/g, '""')}"`,
+        e.model_id,
+        e.organization,
+        e.type,
+        e.eval_scope || 'full',
+        (e.overall.accuracy * 100).toFixed(2),
+        (e.breakdown.modality.text.accuracy * 100).toFixed(2),
+        mm ? (mm.accuracy * 100).toFixed(2) : 'N/A',
+        (e.breakdown.question_type.multiple_choice.accuracy * 100).toFixed(2),
+        (e.breakdown.question_type.short_answer.accuracy * 100).toFixed(2),
+        (e.breadth_metrics.member_recall_rate * 100).toFixed(2),
+        (e.breadth_metrics.member_mastery_rate * 100).toFixed(2),
+        e.eval_date,
+      ];
+    });
     const csv = [header.join(','), ...rows.map((r) => r.join(','))].join('\n');
     const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -605,7 +676,6 @@
   }
 
   function bindEvents() {
-    // View tabs
     document.querySelectorAll('.view-tabs .tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.view-tabs .tab-btn').forEach((b) => {
@@ -621,7 +691,6 @@
       });
     });
 
-    // Sortable headers
     document.querySelectorAll('#leaderboard-table thead th[data-sort]').forEach((th) => {
       th.addEventListener('click', () => {
         const key = th.dataset.sort;
@@ -635,7 +704,6 @@
       });
     });
 
-    // Row click -> select model for analysis
     document.getElementById('leaderboard-tbody').addEventListener('click', (ev) => {
       const tr = ev.target.closest('tr[data-model-id]');
       if (!tr) return;
@@ -645,7 +713,6 @@
       renderAnalysis();
     });
 
-    // Search & baseline toggles
     document.getElementById('model-search').addEventListener('input', (ev) => {
       state.search = ev.target.value;
       renderTable();
@@ -669,7 +736,6 @@
 
     document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
 
-    // Sample filters
     document.getElementById('sample-filters').addEventListener('click', (ev) => {
       const btn = ev.target.closest('.filter-pill');
       if (!btn) return;
@@ -679,7 +745,6 @@
       renderSamples();
     });
 
-    // Sample answer reveal & image lightbox
     document.getElementById('samples-grid').addEventListener('click', (ev) => {
       const revealBtn = ev.target.closest('.reveal-toggle');
       if (revealBtn) {
@@ -688,7 +753,7 @@
         const isHidden = box.hidden;
         box.hidden = !isHidden;
         revealBtn.setAttribute('aria-expanded', String(isHidden));
-        revealBtn.textContent = isHidden ? '隐藏答案与解析' : '查看标准答案与解析';
+        revealBtn.textContent = isHidden ? '隐藏答案与模型作答' : '查看标准答案与模型作答';
         const correctKey = card.dataset.correctAnswer;
         card.querySelectorAll('.sample-option').forEach((li) => {
           li.classList.toggle('is-correct-reveal', isHidden && li.dataset.optKey === correctKey);
@@ -702,7 +767,6 @@
       }
     });
 
-    // Lightbox close
     document.getElementById('lightbox-backdrop').addEventListener('click', closeLightbox);
     document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
     document.addEventListener('keydown', (ev) => {
@@ -711,7 +775,6 @@
       }
     });
 
-    // Copy buttons
     document.querySelectorAll('[data-copy-target]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const target = document.getElementById(btn.dataset.copyTarget);
@@ -724,7 +787,6 @@
             btn.textContent = orig;
           }, 1600);
         } catch {
-          // Fallback selection
           const range = document.createRange();
           range.selectNodeContents(target);
           const sel = window.getSelection();

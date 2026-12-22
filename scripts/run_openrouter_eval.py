@@ -75,20 +75,22 @@ def build_messages(item, base_dir):
     ]
 
 
-def call_openrouter(api_key, model, messages, max_tokens=64, temperature=0.0, timeout=60, retries=5):
+def call_openrouter(api_key, model, messages, max_tokens=64, temperature=0.0, reasoning_effort="none", timeout=90, retries=5):
     url = "https://openrouter.ai/api/v1/chat/completions"
-    payload = json.dumps({
+    req_body = {
         "model": model,
         "messages": messages,
         "temperature": temperature,
         "max_tokens": max_tokens,
-        "reasoning": {"effort": "none"},
-    }).encode("utf-8")
+    }
+    if reasoning_effort:
+        req_body["reasoning"] = {"effort": reasoning_effort}
+    payload = json.dumps(req_body).encode("utf-8")
 
     headers = {
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
-        "HTTP-Referer": "https://vrp.live",
+        "HTTP-Referer": "https://xinrea.cn/VirtuaReal-Bench/",
         "X-Title": "VirtuaReal-Bench Evaluator",
     }
 
@@ -148,6 +150,7 @@ def main():
     ap.add_argument("--report", required=True)
     ap.add_argument("--concurrency", type=int, default=12)
     ap.add_argument("--max-tokens", type=int, default=64)
+    ap.add_argument("--reasoning-effort", default="none", help="OpenRouter reasoning effort (none, minimal, low, medium, high)")
     ap.add_argument("--limit", type=int, default=0, help="Optional limit for smoke test")
     args = ap.parse_args()
 
@@ -187,7 +190,13 @@ def main():
 
     def process_one(item):
         msgs = build_messages(item, args.base_dir)
-        res = call_openrouter(api_key, args.model, msgs, max_tokens=args.max_tokens)
+        res = call_openrouter(
+            api_key,
+            args.model,
+            msgs,
+            max_tokens=args.max_tokens,
+            reasoning_effort=args.reasoning_effort,
+        )
         return {
             "id": item["id"],
             "modality": item.get("modality", "text"),
@@ -228,6 +237,8 @@ def main():
     report["run_metadata"] = {
         "model": args.model,
         "benchmark": args.benchmark,
+        "reasoning_effort": args.reasoning_effort,
+        "max_tokens": args.max_tokens,
         "total_prompt_tokens": sum(r.get("prompt_tokens", 0) for r in ordered_recs),
         "total_completion_tokens": sum(r.get("completion_tokens", 0) for r in ordered_recs),
         "api_errors": sum(1 for r in ordered_recs if r.get("error")),

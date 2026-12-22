@@ -27,9 +27,32 @@
       ],
       "explanation": "图中官方立绘对应 艾因（Eine）（VirtuaReal Project 1期生，发色：金色，瞳色：金色）。",
       "image_path": "assets/samples/VRB-MM-0001.jpg",
-      "reference_model_name": "DeepSeek V4.1 Flash 1214",
-      "reference_prediction": "C",
-      "reference_correct": true
+      "model_predictions": [
+        {
+          "model_id": "kimi-k3.1-pro",
+          "model_name": "Kimi K3.1 Pro",
+          "prediction": "C",
+          "correct": true
+        },
+        {
+          "model_id": "gemini-helium",
+          "model_name": "Gemini Helium",
+          "prediction": "C",
+          "correct": true
+        },
+        {
+          "model_id": "deepseek-v4.1-flash-1214",
+          "model_name": "DeepSeek V4.1 Flash 1214",
+          "prediction": "C",
+          "correct": true
+        },
+        {
+          "model_id": "glm-5.3-flash",
+          "model_name": "GLM 5.3 Flash",
+          "prediction": "A",
+          "correct": false
+        }
+      ]
     },
     {
       "id": "VRB-MM-0203",
@@ -59,9 +82,32 @@
       ],
       "explanation": "四宫格中对应关系为：A=恬豆；B=阿梓；C=又一；D=鹤森，因此 阿梓（Azusa） 对应图 B。",
       "image_path": "assets/samples/VRB-MM-0203.jpg",
-      "reference_model_name": "DeepSeek V4.1 Flash 1214",
-      "reference_prediction": "B",
-      "reference_correct": true
+      "model_predictions": [
+        {
+          "model_id": "kimi-k3.1-pro",
+          "model_name": "Kimi K3.1 Pro",
+          "prediction": "B",
+          "correct": true
+        },
+        {
+          "model_id": "gemini-helium",
+          "model_name": "Gemini Helium",
+          "prediction": "A",
+          "correct": false
+        },
+        {
+          "model_id": "deepseek-v4.1-flash-1214",
+          "model_name": "DeepSeek V4.1 Flash 1214",
+          "prediction": "B",
+          "correct": true
+        },
+        {
+          "model_id": "glm-5.3-flash",
+          "model_name": "GLM 5.3 Flash",
+          "prediction": "B",
+          "correct": true
+        }
+      ]
     },
     {
       "id": "VRB-MM-0169",
@@ -90,9 +136,32 @@
       ],
       "explanation": "图中成员为 蜜球兔（Mitsusa），隶属于 VirtuaReal Link。",
       "image_path": "assets/samples/VRB-MM-0169.jpg",
-      "reference_model_name": "DeepSeek V4.1 Flash 1214",
-      "reference_prediction": "C",
-      "reference_correct": false
+      "model_predictions": [
+        {
+          "model_id": "kimi-k3.1-pro",
+          "model_name": "Kimi K3.1 Pro",
+          "prediction": "B",
+          "correct": false
+        },
+        {
+          "model_id": "gemini-helium",
+          "model_name": "Gemini Helium",
+          "prediction": "A",
+          "correct": false
+        },
+        {
+          "model_id": "deepseek-v4.1-flash-1214",
+          "model_name": "DeepSeek V4.1 Flash 1214",
+          "prediction": "C",
+          "correct": false
+        },
+        {
+          "model_id": "glm-5.3-flash",
+          "model_name": "GLM 5.3 Flash",
+          "prediction": "D",
+          "correct": true
+        }
+      ]
     },
     {
       "id": "VRB-MM-0135",
@@ -118,9 +187,32 @@
       ],
       "explanation": "图中官方立绘为 安堂稻荷（AndouInari）（VirtuaReal Link）。",
       "image_path": "assets/samples/VRB-MM-0135.jpg",
-      "reference_model_name": "DeepSeek V4.1 Flash 1214",
-      "reference_prediction": "九十九",
-      "reference_correct": false
+      "model_predictions": [
+        {
+          "model_id": "kimi-k3.1-pro",
+          "model_name": "Kimi K3.1 Pro",
+          "prediction": "安堂稻荷（安堂いなり）",
+          "correct": true
+        },
+        {
+          "model_id": "gemini-helium",
+          "model_name": "Gemini Helium",
+          "prediction": "",
+          "correct": false
+        },
+        {
+          "model_id": "deepseek-v4.1-flash-1214",
+          "model_name": "DeepSeek V4.1 Flash 1214",
+          "prediction": "九十九",
+          "correct": false
+        },
+        {
+          "model_id": "glm-5.3-flash",
+          "model_name": "GLM 5.3 Flash",
+          "prediction": "千幽",
+          "correct": false
+        }
+      ]
     },
     {
       "id": "VRB-0045",
@@ -149,9 +241,38 @@
       ],
       "explanation": "库伽（Hakuja） 隶属于 VirtuaReal Project 14期生，出道时间为 2021-07-20。",
       "image_path": null,
-      "reference_model_name": "DeepSeek V4.1 Flash 1214",
-      "reference_prediction": "C",
-      "reference_correct": false
+      "model_predictions": [
+        {
+          "model_id": "kimi-k3.1-pro",
+          "model_name": "Kimi K3.1 Pro",
+          "prediction": "B",
+          "correct": false
+        },
+        {
+          "model_id": "gemini-helium",
+          "model_name": "Gemini Helium",
+          "prediction": "A",
+          "correct": true
+        },
+        {
+          "model_id": "deepseek-v4.1-flash-1214",
+          "model_name": "DeepSeek V4.1 Flash 1214",
+          "prediction": "C",
+          "correct": false
+        },
+        {
+          "model_id": "glm-5.3-flash",
+          "model_name": "GLM 5.3 Flash",
+          "prediction": "A",
+          "correct": true
+        },
+        {
+          "model_id": "deepseek-v4-pro-0813",
+          "model_name": "DeepSeek V4 Pro 0813",
+          "prediction": "B",
+          "correct": false
+        }
+      ]
     },
     {
       "id": "VRB-0179",
@@ -180,9 +301,38 @@
       ],
       "explanation": "库伽（Hakuja） 的默认形象特征为发色 白色、瞳色 浅蓝色、蓝色，常见视觉标签包括：短发。",
       "image_path": null,
-      "reference_model_name": "DeepSeek V4.1 Flash 1214",
-      "reference_prediction": "C",
-      "reference_correct": true
+      "model_predictions": [
+        {
+          "model_id": "kimi-k3.1-pro",
+          "model_name": "Kimi K3.1 Pro",
+          "prediction": "D",
+          "correct": false
+        },
+        {
+          "model_id": "gemini-helium",
+          "model_name": "Gemini Helium",
+          "prediction": "C",
+          "correct": true
+        },
+        {
+          "model_id": "deepseek-v4.1-flash-1214",
+          "model_name": "DeepSeek V4.1 Flash 1214",
+          "prediction": "C",
+          "correct": true
+        },
+        {
+          "model_id": "glm-5.3-flash",
+          "model_name": "GLM 5.3 Flash",
+          "prediction": "C",
+          "correct": true
+        },
+        {
+          "model_id": "deepseek-v4-pro-0813",
+          "model_name": "DeepSeek V4 Pro 0813",
+          "prediction": "D",
+          "correct": false
+        }
+      ]
     },
     {
       "id": "VRB-0310",
@@ -211,9 +361,38 @@
       ],
       "explanation": "该背景设定属于 桃星（Tocci）（VirtuaReal Project / 13期生）。",
       "image_path": null,
-      "reference_model_name": "DeepSeek V4.1 Flash 1214",
-      "reference_prediction": "A",
-      "reference_correct": false
+      "model_predictions": [
+        {
+          "model_id": "kimi-k3.1-pro",
+          "model_name": "Kimi K3.1 Pro",
+          "prediction": "C",
+          "correct": true
+        },
+        {
+          "model_id": "gemini-helium",
+          "model_name": "Gemini Helium",
+          "prediction": "A",
+          "correct": false
+        },
+        {
+          "model_id": "deepseek-v4.1-flash-1214",
+          "model_name": "DeepSeek V4.1 Flash 1214",
+          "prediction": "A",
+          "correct": false
+        },
+        {
+          "model_id": "glm-5.3-flash",
+          "model_name": "GLM 5.3 Flash",
+          "prediction": "A",
+          "correct": false
+        },
+        {
+          "model_id": "deepseek-v4-pro-0813",
+          "model_name": "DeepSeek V4 Pro 0813",
+          "prediction": "C",
+          "correct": true
+        }
+      ]
     },
     {
       "id": "VRB-0334",
@@ -236,9 +415,38 @@
       ],
       "explanation": "哎小呜 的官方英文艺名为 Awu。",
       "image_path": null,
-      "reference_model_name": "DeepSeek V4.1 Flash 1214",
-      "reference_prediction": "Axiaowu",
-      "reference_correct": false
+      "model_predictions": [
+        {
+          "model_id": "kimi-k3.1-pro",
+          "model_name": "Kimi K3.1 Pro",
+          "prediction": "Awu",
+          "correct": true
+        },
+        {
+          "model_id": "gemini-helium",
+          "model_name": "Gemini Helium",
+          "prediction": "Aiwu",
+          "correct": false
+        },
+        {
+          "model_id": "deepseek-v4.1-flash-1214",
+          "model_name": "DeepSeek V4.1 Flash 1214",
+          "prediction": "Axiaowu",
+          "correct": false
+        },
+        {
+          "model_id": "glm-5.3-flash",
+          "model_name": "GLM 5.3 Flash",
+          "prediction": "AiXiaoWu",
+          "correct": false
+        },
+        {
+          "model_id": "deepseek-v4-pro-0813",
+          "model_name": "DeepSeek V4 Pro 0813",
+          "prediction": "Axel",
+          "correct": false
+        }
+      ]
     },
     {
       "id": "VRB-0438",
@@ -267,9 +475,38 @@
       ],
       "explanation": "灰泽满（Hazel） 的官方设定生日为 8月8日（狮子座）。",
       "image_path": null,
-      "reference_model_name": "DeepSeek V4.1 Flash 1214",
-      "reference_prediction": "B",
-      "reference_correct": false
+      "model_predictions": [
+        {
+          "model_id": "kimi-k3.1-pro",
+          "model_name": "Kimi K3.1 Pro",
+          "prediction": "B",
+          "correct": false
+        },
+        {
+          "model_id": "gemini-helium",
+          "model_name": "Gemini Helium",
+          "prediction": "A",
+          "correct": false
+        },
+        {
+          "model_id": "deepseek-v4.1-flash-1214",
+          "model_name": "DeepSeek V4.1 Flash 1214",
+          "prediction": "B",
+          "correct": false
+        },
+        {
+          "model_id": "glm-5.3-flash",
+          "model_name": "GLM 5.3 Flash",
+          "prediction": "B",
+          "correct": false
+        },
+        {
+          "model_id": "deepseek-v4-pro-0813",
+          "model_name": "DeepSeek V4 Pro 0813",
+          "prediction": "C",
+          "correct": false
+        }
+      ]
     },
     {
       "id": "VRB-0492",
@@ -292,9 +529,38 @@
       ],
       "explanation": "花留（Karu） 的粉丝名/粉丝牌为「Fāfāmín (发发民)」。",
       "image_path": null,
-      "reference_model_name": "DeepSeek V4.1 Flash 1214",
-      "reference_prediction": "花露水",
-      "reference_correct": false
+      "model_predictions": [
+        {
+          "model_id": "kimi-k3.1-pro",
+          "model_name": "Kimi K3.1 Pro",
+          "prediction": "花露水",
+          "correct": false
+        },
+        {
+          "model_id": "gemini-helium",
+          "model_name": "Gemini Helium",
+          "prediction": "花篮",
+          "correct": false
+        },
+        {
+          "model_id": "deepseek-v4.1-flash-1214",
+          "model_name": "DeepSeek V4.1 Flash 1214",
+          "prediction": "花露水",
+          "correct": false
+        },
+        {
+          "model_id": "glm-5.3-flash",
+          "model_name": "GLM 5.3 Flash",
+          "prediction": "花匠",
+          "correct": false
+        },
+        {
+          "model_id": "deepseek-v4-pro-0813",
+          "model_name": "DeepSeek V4 Pro 0813",
+          "prediction": "华留丸",
+          "correct": false
+        }
+      ]
     },
     {
       "id": "VRB-0501",
@@ -324,9 +590,38 @@
       ],
       "explanation": "罗伊（Roi） 与 八木迪之（Yagi Michiyuki） 均为 VirtuaReal Project 6期生 成员（同期全员：度人、八木迪之、阿萨、罗伊）。",
       "image_path": null,
-      "reference_model_name": "DeepSeek V4.1 Flash 1214",
-      "reference_prediction": "C",
-      "reference_correct": false
+      "model_predictions": [
+        {
+          "model_id": "kimi-k3.1-pro",
+          "model_name": "Kimi K3.1 Pro",
+          "prediction": "D",
+          "correct": true
+        },
+        {
+          "model_id": "gemini-helium",
+          "model_name": "Gemini Helium",
+          "prediction": "A",
+          "correct": false
+        },
+        {
+          "model_id": "deepseek-v4.1-flash-1214",
+          "model_name": "DeepSeek V4.1 Flash 1214",
+          "prediction": "C",
+          "correct": false
+        },
+        {
+          "model_id": "glm-5.3-flash",
+          "model_name": "GLM 5.3 Flash",
+          "prediction": "A",
+          "correct": false
+        },
+        {
+          "model_id": "deepseek-v4-pro-0813",
+          "model_name": "DeepSeek V4 Pro 0813",
+          "prediction": "D",
+          "correct": true
+        }
+      ]
     },
     {
       "id": "VRB-0522",
@@ -352,9 +647,38 @@
       ],
       "explanation": "七海（Nana7mi）默认初始形象为棕色长发、身穿鲨鱼头造型连帽卫衣的少女。",
       "image_path": null,
-      "reference_model_name": "DeepSeek V4.1 Flash 1214",
-      "reference_prediction": "鲨鱼",
-      "reference_correct": true
+      "model_predictions": [
+        {
+          "model_id": "kimi-k3.1-pro",
+          "model_name": "Kimi K3.1 Pro",
+          "prediction": "鲨鱼",
+          "correct": true
+        },
+        {
+          "model_id": "gemini-helium",
+          "model_name": "Gemini Helium",
+          "prediction": "鲨鱼",
+          "correct": true
+        },
+        {
+          "model_id": "deepseek-v4.1-flash-1214",
+          "model_name": "DeepSeek V4.1 Flash 1214",
+          "prediction": "鲨鱼",
+          "correct": true
+        },
+        {
+          "model_id": "glm-5.3-flash",
+          "model_name": "GLM 5.3 Flash",
+          "prediction": "鲨鱼",
+          "correct": true
+        },
+        {
+          "model_id": "deepseek-v4-pro-0813",
+          "model_name": "DeepSeek V4 Pro 0813",
+          "prediction": "鲨鱼",
+          "correct": true
+        }
+      ]
     }
   ]
 }
