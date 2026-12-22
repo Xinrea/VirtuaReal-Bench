@@ -1,0 +1,360 @@
+{
+  "samples": [
+    {
+      "id": "VRB-MM-0001",
+      "modality": "multimodal",
+      "question_type": "multiple_choice",
+      "dimension": "mm_tachie_to_member",
+      "dimension_zh": "立绘辨识成员",
+      "difficulty": "easy",
+      "target_member_names": [
+        "艾因"
+      ],
+      "target_branch": "VirtuaReal Project",
+      "target_status": "活动中",
+      "question": "请观察图中所示的 VirtuaReal 成员官方立绘形象，判断图中是哪一位成员？",
+      "options": {
+        "A": "茉里（Mari）",
+        "B": "泽音（Melody）",
+        "C": "艾因（Eine）",
+        "D": "柚雨（Kioi）"
+      },
+      "answer": "C",
+      "answer_text": "艾因（Eine）",
+      "acceptable_answers": [
+        "C",
+        "艾因（Eine）"
+      ],
+      "explanation": "图中官方立绘对应 艾因（Eine）（VirtuaReal Project 1期生，发色：金色，瞳色：金色）。",
+      "image_path": "assets/samples/VRB-MM-0001.jpg",
+      "reference_model_name": "DeepSeek V4.1 Flash 1214",
+      "reference_prediction": "C",
+      "reference_correct": true
+    },
+    {
+      "id": "VRB-MM-0203",
+      "modality": "multimodal",
+      "question_type": "multiple_choice",
+      "dimension": "mm_name_to_grid",
+      "dimension_zh": "四宫格立绘寻人",
+      "difficulty": "easy",
+      "target_member_names": [
+        "阿梓"
+      ],
+      "target_branch": "VirtuaReal Link",
+      "target_status": "活动中",
+      "question": "下方图片展示了四位 VirtuaReal 成员的官方立绘（左上角分别标记为 A、B、C、D）。请判断哪一张立绘对应成员 阿梓（Azusa）？",
+      "options": {
+        "A": "图 A",
+        "B": "图 B",
+        "C": "图 C",
+        "D": "图 D"
+      },
+      "answer": "B",
+      "answer_text": "图 B",
+      "acceptable_answers": [
+        "B",
+        "图B",
+        "图 B"
+      ],
+      "explanation": "四宫格中对应关系为：A=恬豆；B=阿梓；C=又一；D=鹤森，因此 阿梓（Azusa） 对应图 B。",
+      "image_path": "assets/samples/VRB-MM-0203.jpg",
+      "reference_model_name": "DeepSeek V4.1 Flash 1214",
+      "reference_prediction": "B",
+      "reference_correct": true
+    },
+    {
+      "id": "VRB-MM-0169",
+      "modality": "multimodal",
+      "question_type": "multiple_choice",
+      "dimension": "mm_tachie_to_affiliation",
+      "dimension_zh": "立绘判断所属期数",
+      "difficulty": "medium",
+      "target_member_names": [
+        "蜜球兔"
+      ],
+      "target_branch": "VirtuaReal Link",
+      "target_status": "已毕业",
+      "question": "请结合图中所示的官方立绘，判断这位 VirtuaReal 成员隶属于以下哪一个分支或期数？",
+      "options": {
+        "A": "VirtuaReal Project 6期生",
+        "B": "VirtuaReal Star",
+        "C": "VirtuaReal Project 14期生",
+        "D": "VirtuaReal Link"
+      },
+      "answer": "D",
+      "answer_text": "VirtuaReal Link",
+      "acceptable_answers": [
+        "D",
+        "VirtuaReal Link"
+      ],
+      "explanation": "图中成员为 蜜球兔（Mitsusa），隶属于 VirtuaReal Link。",
+      "image_path": "assets/samples/VRB-MM-0169.jpg",
+      "reference_model_name": "DeepSeek V4.1 Flash 1214",
+      "reference_prediction": "C",
+      "reference_correct": false
+    },
+    {
+      "id": "VRB-MM-0135",
+      "modality": "multimodal",
+      "question_type": "short_answer",
+      "dimension": "mm_tachie_to_member",
+      "dimension_zh": "立绘辨识成员",
+      "difficulty": "easy",
+      "target_member_names": [
+        "安堂稻荷"
+      ],
+      "target_branch": "VirtuaReal Link",
+      "target_status": "活动中",
+      "question": "请识别图中官方立绘对应的 VirtuaReal 成员，直接写出其官方中文名或英文艺名。",
+      "options": null,
+      "answer": "安堂稻荷",
+      "answer_text": "安堂稻荷",
+      "acceptable_answers": [
+        "安堂稻荷",
+        "AndouInari",
+        "安堂稻荷AndouInari",
+        "安堂稻荷（AndouInari）"
+      ],
+      "explanation": "图中官方立绘为 安堂稻荷（AndouInari）（VirtuaReal Link）。",
+      "image_path": "assets/samples/VRB-MM-0135.jpg",
+      "reference_model_name": "DeepSeek V4.1 Flash 1214",
+      "reference_prediction": "九十九",
+      "reference_correct": false
+    },
+    {
+      "id": "VRB-0045",
+      "modality": "text",
+      "question_type": "multiple_choice",
+      "dimension": "affiliation_generation",
+      "dimension_zh": "所属分支与期数",
+      "difficulty": "easy",
+      "target_member_names": [
+        "库伽"
+      ],
+      "target_branch": "VirtuaReal Project",
+      "target_status": "已毕业",
+      "question": "虚拟艺人 库伽（Hakuja） 隶属于 VirtuaReal Project 的哪一期生？",
+      "options": {
+        "A": "14期生",
+        "B": "17期生",
+        "C": "13期生",
+        "D": "10期生"
+      },
+      "answer": "A",
+      "answer_text": "14期生",
+      "acceptable_answers": [
+        "A",
+        "14期生"
+      ],
+      "explanation": "库伽（Hakuja） 隶属于 VirtuaReal Project 14期生，出道时间为 2021-07-20。",
+      "image_path": null,
+      "reference_model_name": "DeepSeek V4.1 Flash 1214",
+      "reference_prediction": "C",
+      "reference_correct": false
+    },
+    {
+      "id": "VRB-0179",
+      "modality": "text",
+      "question_type": "multiple_choice",
+      "dimension": "appearance_visual",
+      "dimension_zh": "视觉外观文本描述",
+      "difficulty": "easy",
+      "target_member_names": [
+        "库伽"
+      ],
+      "target_branch": "VirtuaReal Project",
+      "target_status": "已毕业",
+      "question": "VirtuaReal 成员 库伽（Hakuja） 默认初始形象的发色与瞳色搭配最符合以下哪一项？",
+      "options": {
+        "A": "发色：金色；瞳色：绿色",
+        "B": "发色：深棕色；瞳色：棕色",
+        "C": "发色：白色；瞳色：浅蓝色、蓝色",
+        "D": "发色：灰白色（挑染黑色）；瞳色：浅紫灰色"
+      },
+      "answer": "C",
+      "answer_text": "发色：白色；瞳色：浅蓝色、蓝色",
+      "acceptable_answers": [
+        "C",
+        "发色：白色；瞳色：浅蓝色、蓝色"
+      ],
+      "explanation": "库伽（Hakuja） 的默认形象特征为发色 白色、瞳色 浅蓝色、蓝色，常见视觉标签包括：短发。",
+      "image_path": null,
+      "reference_model_name": "DeepSeek V4.1 Flash 1214",
+      "reference_prediction": "C",
+      "reference_correct": true
+    },
+    {
+      "id": "VRB-0310",
+      "modality": "text",
+      "question_type": "multiple_choice",
+      "dimension": "identity_lore",
+      "dimension_zh": "人设背景与世界观",
+      "difficulty": "easy",
+      "target_member_names": [
+        "桃星"
+      ],
+      "target_branch": "VirtuaReal Project",
+      "target_status": "活动中",
+      "question": "以下官方角色背景设定对应的是哪一位 VirtuaReal 成员？\n「身为外星大学高材生的[某成员]，因为毕业论文需要体验其他外星种族的生活而来到地球。刚刚落地就遇到了一对想要孩子的老夫妇，[某成员]用自己的能力伪造了一段漫长且快乐的记忆，成了他们的孩子。这是[某成员]完成论文之前最后一次使用自己的能力，之后就一直以一个普通人的方式生活，但显然他并不擅长此道。」",
+      "options": {
+        "A": "尤格（Yog）",
+        "B": "田野柴（Tanoshiba）",
+        "C": "桃星（Tocci）",
+        "D": "萨麦尔（Samael）"
+      },
+      "answer": "C",
+      "answer_text": "桃星（Tocci）",
+      "acceptable_answers": [
+        "C",
+        "桃星（Tocci）"
+      ],
+      "explanation": "该背景设定属于 桃星（Tocci）（VirtuaReal Project / 13期生）。",
+      "image_path": null,
+      "reference_model_name": "DeepSeek V4.1 Flash 1214",
+      "reference_prediction": "A",
+      "reference_correct": false
+    },
+    {
+      "id": "VRB-0334",
+      "modality": "text",
+      "question_type": "short_answer",
+      "dimension": "name_mapping",
+      "dimension_zh": "中英文艺名对应",
+      "difficulty": "medium",
+      "target_member_names": [
+        "哎小呜"
+      ],
+      "target_branch": "VirtuaReal Project",
+      "target_status": "活动中",
+      "question": "VirtuaReal 成员「哎小呜」对应的官方英文艺名（罗马音/拉丁拼写）是什么？",
+      "options": null,
+      "answer": "Awu",
+      "answer_text": "Awu",
+      "acceptable_answers": [
+        "Awu"
+      ],
+      "explanation": "哎小呜 的官方英文艺名为 Awu。",
+      "image_path": null,
+      "reference_model_name": "DeepSeek V4.1 Flash 1214",
+      "reference_prediction": "Axiaowu",
+      "reference_correct": false
+    },
+    {
+      "id": "VRB-0438",
+      "modality": "text",
+      "question_type": "multiple_choice",
+      "dimension": "profile_attributes",
+      "dimension_zh": "档案属性与标语",
+      "difficulty": "hard",
+      "target_member_names": [
+        "灰泽满"
+      ],
+      "target_branch": "VirtuaReal Project",
+      "target_status": "活动中",
+      "question": "VirtuaReal 成员 灰泽满（Hazel） 的官方设定生日是哪一天？",
+      "options": {
+        "A": "4月1日",
+        "B": "11月22日",
+        "C": "10月20日",
+        "D": "8月8日"
+      },
+      "answer": "D",
+      "answer_text": "8月8日",
+      "acceptable_answers": [
+        "D",
+        "8月8日"
+      ],
+      "explanation": "灰泽满（Hazel） 的官方设定生日为 8月8日（狮子座）。",
+      "image_path": null,
+      "reference_model_name": "DeepSeek V4.1 Flash 1214",
+      "reference_prediction": "B",
+      "reference_correct": false
+    },
+    {
+      "id": "VRB-0492",
+      "modality": "text",
+      "question_type": "short_answer",
+      "dimension": "creator_community",
+      "dimension_zh": "画师与粉丝文化",
+      "difficulty": "hard",
+      "target_member_names": [
+        "花留"
+      ],
+      "target_branch": "VirtuaReal Project",
+      "target_status": "已毕业",
+      "question": "VirtuaReal 成员 花留（Karu） 的粉丝通常被称为什么（或直播间粉丝勋章名是什么）？",
+      "options": null,
+      "answer": "Fāfāmín (发发民)",
+      "answer_text": "Fāfāmín (发发民)",
+      "acceptable_answers": [
+        "Fāfāmín (发发民)"
+      ],
+      "explanation": "花留（Karu） 的粉丝名/粉丝牌为「Fāfāmín (发发民)」。",
+      "image_path": null,
+      "reference_model_name": "DeepSeek V4.1 Flash 1214",
+      "reference_prediction": "花露水",
+      "reference_correct": false
+    },
+    {
+      "id": "VRB-0501",
+      "modality": "text",
+      "question_type": "multiple_choice",
+      "dimension": "cross_member_reasoning",
+      "dimension_zh": "跨成员对比与企划史",
+      "difficulty": "medium",
+      "target_member_names": [
+        "罗伊",
+        "八木迪之"
+      ],
+      "target_branch": "VirtuaReal Project",
+      "target_status": "Mixed",
+      "question": "以下哪一位 VirtuaReal 成员与 罗伊（Roi） 是同期生（同属 6期生）？",
+      "options": {
+        "A": "沙夜（Saya）",
+        "B": "莱恩（Leo）",
+        "C": "弥希（Miki）",
+        "D": "八木迪之（Yagi Michiyuki）"
+      },
+      "answer": "D",
+      "answer_text": "八木迪之（Yagi Michiyuki）",
+      "acceptable_answers": [
+        "D",
+        "八木迪之（Yagi Michiyuki）"
+      ],
+      "explanation": "罗伊（Roi） 与 八木迪之（Yagi Michiyuki） 均为 VirtuaReal Project 6期生 成员（同期全员：度人、八木迪之、阿萨、罗伊）。",
+      "image_path": null,
+      "reference_model_name": "DeepSeek V4.1 Flash 1214",
+      "reference_prediction": "C",
+      "reference_correct": false
+    },
+    {
+      "id": "VRB-0522",
+      "modality": "text",
+      "question_type": "short_answer",
+      "dimension": "appearance_visual",
+      "dimension_zh": "视觉外观文本描述",
+      "difficulty": "easy",
+      "target_member_names": [
+        "七海"
+      ],
+      "target_branch": "VirtuaReal Project",
+      "target_status": "活动中",
+      "question": "VirtuaReal Project 二期生七海（Nana7mi）的经典默认初始立绘身穿以哪种海洋动物为头套造型的连帽卫衣？",
+      "options": null,
+      "answer": "鲨鱼",
+      "answer_text": "鲨鱼",
+      "acceptable_answers": [
+        "鲨鱼",
+        "鲨鱼连帽衫",
+        "鲨鱼卫衣",
+        "shark"
+      ],
+      "explanation": "七海（Nana7mi）默认初始形象为棕色长发、身穿鲨鱼头造型连帽卫衣的少女。",
+      "image_path": null,
+      "reference_model_name": "DeepSeek V4.1 Flash 1214",
+      "reference_prediction": "鲨鱼",
+      "reference_correct": true
+    }
+  ]
+}

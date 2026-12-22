@@ -1,0 +1,28 @@
+[
+  {
+    "id": "deepseek-v4.1-flash-1214",
+    "name": "DeepSeek V4.1 Flash 1214",
+    "model_id": "deepseek/deepseek-v4.1-flash-1214",
+    "organization": "DeepSeek",
+    "type": "model",
+    "modalities": ["text", "vision"],
+    "eval_date": "2026-12-22",
+    "runner": "OpenRouter (temperature=0, reasoning=none)",
+    "report_file": "deepseek_v41_flash_1214_report.json",
+    "preds_file": "deepseek_v41_flash_1214_preds.jsonl",
+    "notes": "Zero-shot evaluation across all 528 text and 235 multimodal items via OpenRouter API."
+  },
+  {
+    "id": "random-baseline",
+    "name": "Random Baseline (MCQ 1/4)",
+    "model_id": "baseline/random-seed-42",
+    "organization": "Reference",
+    "type": "baseline",
+    "modalities": ["text", "vision"],
+    "eval_date": "2026-12-22",
+    "runner": "evaluate_benchmark.py --self-test random (seed=42)",
+    "report_file": "random_baseline_report.json",
+    "preds_file": "random_baseline_preds.jsonl",
+    "notes": "Uniform random choice A/B/C/D on multiple-choice questions and empty prediction on open short-answer questions."
+  }
+]
