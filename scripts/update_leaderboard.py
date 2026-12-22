@@ -421,8 +421,43 @@ def main():
     with open(samples_out, "w", encoding="utf-8") as f:
         json.dump({"samples": samples}, f, ensure_ascii=False, indent=2)
 
+    # Export full 763-item compact quiz bank & sync multimodal images for Carbon-Based Human Test
+    quiz_items = []
+    synced_imgs = 0
+    for it in bench_items:
+        img_rel = it.get("image_path")
+        if img_rel:
+            src_img = os.path.join(ROOT_DIR, img_rel)
+            dst_img = os.path.join(ROOT_DIR, "docs", img_rel)
+            if os.path.exists(src_img):
+                os.makedirs(os.path.dirname(dst_img), exist_ok=True)
+                if not os.path.exists(dst_img) or os.path.getsize(src_img) != os.path.getsize(dst_img):
+                    shutil.copy2(src_img, dst_img)
+                    synced_imgs += 1
+        quiz_items.append({
+            "id": it["id"],
+            "modality": it.get("modality", "text"),
+            "question_type": it["question_type"],
+            "dimension": it["dimension"],
+            "difficulty": it.get("difficulty", "medium"),
+            "target_member_ids": it.get("target_member_ids", []),
+            "target_branch": it.get("target_branch", ""),
+            "target_status": it.get("target_status", ""),
+            "question": it["question"],
+            "options": it.get("options"),
+            "answer": it["answer"],
+            "answer_text": it.get("answer_text", it["answer"]),
+            "acceptable_answers": it.get("acceptable_answers", [it["answer"]]),
+            "explanation": it.get("explanation", ""),
+            "image_path": img_rel,
+        })
+    quiz_out = os.path.join(DOCS_DATA_DIR, "quiz_bank.json")
+    with open(quiz_out, "w", encoding="utf-8") as f:
+        json.dump({"version": "v1.1", "total": len(quiz_items), "items": quiz_items}, f, ensure_ascii=False, separators=(",", ":"))
+
     print(f"Wrote {lb_out} ({len(entries)} entries)")
     print(f"Wrote {samples_out} ({len(samples)} samples)")
+    print(f"Wrote {quiz_out} ({len(quiz_items)} quiz items, synced {synced_imgs} multimodal images)")
     for e in entries:
         mm_acc = e["breakdown"]["modality"].get("multimodal", {}).get("accuracy")
         mm_str = f"{mm_acc*100:5.2f}%" if mm_acc is not None else "  N/A "

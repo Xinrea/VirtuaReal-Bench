@@ -820,11 +820,17 @@
       renderTable();
       renderAnalysis();
       renderSamples();
+      window.dispatchEvent(new CustomEvent('vrb:leaderboard-ready'));
     } catch (err) {
       document.getElementById('leaderboard-tbody').innerHTML =
         `<tr><td colspan="10" class="loading-cell">加载排行榜数据失败：${esc(err.message)}</td></tr>`;
     }
   }
+
+  window.VRB = {
+    openLightbox,
+    getLeaderboardData: () => state.data,
+  };
 
   init();
 })();
