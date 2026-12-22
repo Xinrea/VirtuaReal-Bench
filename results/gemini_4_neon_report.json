@@ -1,0 +1,174 @@
+{
+  "overall": {
+    "correct": 357,
+    "answered": 763,
+    "total": 763,
+    "accuracy": 0.4679
+  },
+  "breadth_metrics": {
+    "total_members_tested": 134,
+    "members_with_at_least_1_correct": 131,
+    "member_recall_rate": 0.9776,
+    "members_with_100pct_accuracy": 6,
+    "member_mastery_rate": 0.0448
+  },
+  "breakdown": {
+    "modality": {
+      "multimodal": {
+        "correct": 102,
+        "total": 235,
+        "accuracy": 0.434
+      },
+      "text": {
+        "correct": 255,
+        "total": 528,
+        "accuracy": 0.483
+      }
+    },
+    "question_type": {
+      "multiple_choice": {
+        "correct": 322,
+        "total": 628,
+        "accuracy": 0.5127
+      },
+      "short_answer": {
+        "correct": 35,
+        "total": 135,
+        "accuracy": 0.2593
+      }
+    },
+    "dimension": {
+      "affiliation_generation": {
+        "correct": 85,
+        "total": 134,
+        "accuracy": 0.6343
+      },
+      "appearance_visual": {
+        "correct": 50,
+        "total": 136,
+        "accuracy": 0.3676
+      },
+      "creator_community": {
+        "correct": 12,
+        "total": 30,
+        "accuracy": 0.4
+      },
+      "cross_member_reasoning": {
+        "correct": 15,
+        "total": 28,
+        "accuracy": 0.5357
+      },
+      "identity_lore": {
+        "correct": 48,
+        "total": 113,
+        "accuracy": 0.4248
+      },
+      "mm_name_to_grid": {
+        "correct": 17,
+        "total": 33,
+        "accuracy": 0.5152
+      },
+      "mm_tachie_to_affiliation": {
+        "correct": 10,
+        "total": 34,
+        "accuracy": 0.2941
+      },
+      "mm_tachie_to_member": {
+        "correct": 75,
+        "total": 168,
+        "accuracy": 0.4464
+      },
+      "name_mapping": {
+        "correct": 33,
+        "total": 47,
+        "accuracy": 0.7021
+      },
+      "profile_attributes": {
+        "correct": 12,
+        "total": 40,
+        "accuracy": 0.3
+      }
+    },
+    "difficulty": {
+      "easy": {
+        "correct": 123,
+        "total": 214,
+        "accuracy": 0.5748
+      },
+      "hard": {
+        "correct": 102,
+        "total": 310,
+        "accuracy": 0.329
+      },
+      "medium": {
+        "correct": 132,
+        "total": 239,
+        "accuracy": 0.5523
+      }
+    },
+    "target_branch": {
+      "Multi-Branch": {
+        "correct": 1,
+        "total": 3,
+        "accuracy": 0.3333
+      },
+      "VirtuaReal Link": {
+        "correct": 79,
+        "total": 152,
+        "accuracy": 0.5197
+      },
+      "VirtuaReal Project": {
+        "correct": 255,
+        "total": 572,
+        "accuracy": 0.4458
+      },
+      "VirtuaReal Star": {
+        "correct": 22,
+        "total": 36,
+        "accuracy": 0.6111
+      }
+    },
+    "target_status": {
+      "Mixed": {
+        "correct": 9,
+        "total": 16,
+        "accuracy": 0.5625
+      },
+      "停止活动": {
+        "correct": 22,
+        "total": 45,
+        "accuracy": 0.4889
+      },
+      "已毕业": {
+        "correct": 158,
+        "total": 331,
+        "accuracy": 0.4773
+      },
+      "已解约": {
+        "correct": 7,
+        "total": 19,
+        "accuracy": 0.3684
+      },
+      "已退出": {
+        "correct": 13,
+        "total": 24,
+        "accuracy": 0.5417
+      },
+      "活动中": {
+        "correct": 148,
+        "total": 328,
+        "accuracy": 0.4512
+      }
+    }
+  },
+  "run_metadata": {
+    "model": "google/gemini-4-neon",
+    "benchmark": "benchmark/virtuareal_bench_full.jsonl",
+    "reasoning_effort": "minimal",
+    "max_tokens": 2048,
+    "total_prompt_tokens": 403714,
+    "total_completion_tokens": 324791,
+    "api_errors": 0,
+    "elapsed_seconds": 567.03
+  }
+}

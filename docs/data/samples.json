@@ -35,10 +35,34 @@
           "correct": true
         },
         {
+          "model_id": "gemini-4-carbon",
+          "model_name": "Gemini 4 Carbon",
+          "prediction": "C",
+          "correct": true
+        },
+        {
+          "model_id": "gemini-4-neon",
+          "model_name": "Gemini 4 Neon",
+          "prediction": "C",
+          "correct": true
+        },
+        {
+          "model_id": "gemini-4-hydrogen",
+          "model_name": "Gemini 4 Hydrogen",
+          "prediction": "C",
+          "correct": true
+        },
+        {
           "model_id": "claude-opus-5.6",
           "model_name": "Claude Opus 5.6",
           "prediction": "C",
           "correct": true
+        },
+        {
+          "model_id": "seed-2-1-turbo",
+          "model_name": "Seed 2.1 Turbo",
+          "prediction": "B",
+          "correct": false
         },
         {
           "model_id": "gpt-6.3-astra",
@@ -57,6 +81,18 @@
           "model_name": "DeepSeek V4.1 Flash 1214",
           "prediction": "C",
           "correct": true
+        },
+        {
+          "model_id": "minimax-m4",
+          "model_name": "MiniMax M4",
+          "prediction": "A",
+          "correct": false
+        },
+        {
+          "model_id": "glm-5.4",
+          "model_name": "GLM 5.4",
+          "prediction": "A",
+          "correct": false
         },
         {
           "model_id": "glm-5.3-flash",
@@ -102,8 +138,32 @@
           "correct": true
         },
         {
+          "model_id": "gemini-4-carbon",
+          "model_name": "Gemini 4 Carbon",
+          "prediction": "A",
+          "correct": false
+        },
+        {
+          "model_id": "gemini-4-neon",
+          "model_name": "Gemini 4 Neon",
+          "prediction": "A",
+          "correct": false
+        },
+        {
+          "model_id": "gemini-4-hydrogen",
+          "model_name": "Gemini 4 Hydrogen",
+          "prediction": "A",
+          "correct": false
+        },
+        {
           "model_id": "claude-opus-5.6",
           "model_name": "Claude Opus 5.6",
+          "prediction": "B",
+          "correct": true
+        },
+        {
+          "model_id": "seed-2-1-turbo",
+          "model_name": "Seed 2.1 Turbo",
           "prediction": "B",
           "correct": true
         },
@@ -122,6 +182,18 @@
         {
           "model_id": "deepseek-v4.1-flash-1214",
           "model_name": "DeepSeek V4.1 Flash 1214",
+          "prediction": "B",
+          "correct": true
+        },
+        {
+          "model_id": "minimax-m4",
+          "model_name": "MiniMax M4",
+          "prediction": "D",
+          "correct": false
+        },
+        {
+          "model_id": "glm-5.4",
+          "model_name": "GLM 5.4",
           "prediction": "B",
           "correct": true
         },
@@ -168,10 +240,34 @@
           "correct": false
         },
         {
+          "model_id": "gemini-4-carbon",
+          "model_name": "Gemini 4 Carbon",
+          "prediction": "D",
+          "correct": true
+        },
+        {
+          "model_id": "gemini-4-neon",
+          "model_name": "Gemini 4 Neon",
+          "prediction": "D",
+          "correct": true
+        },
+        {
+          "model_id": "gemini-4-hydrogen",
+          "model_name": "Gemini 4 Hydrogen",
+          "prediction": "D",
+          "correct": true
+        },
+        {
           "model_id": "claude-opus-5.6",
           "model_name": "Claude Opus 5.6",
           "prediction": "这位角色有白粉渐变长发、垂耳兔耳、铃铛与胡萝卜发夹，并抱着兔子玩偶。我凭印象联想到几位兔子形象的 VirtuaReal 成员，但无法确认具体是哪一位，因此以下答案是推测，并非确定的辨认结果。\n\nB",
           "correct": false
+        },
+        {
+          "model_id": "seed-2-1-turbo",
+          "model_name": "Seed 2.1 Turbo",
+          "prediction": "D",
+          "correct": true
         },
         {
           "model_id": "gpt-6.3-astra",
@@ -188,6 +284,18 @@
         {
           "model_id": "deepseek-v4.1-flash-1214",
           "model_name": "DeepSeek V4.1 Flash 1214",
+          "prediction": "C",
+          "correct": false
+        },
+        {
+          "model_id": "minimax-m4",
+          "model_name": "MiniMax M4",
+          "prediction": "D",
+          "correct": true
+        },
+        {
+          "model_id": "glm-5.4",
+          "model_name": "GLM 5.4",
           "prediction": "C",
           "correct": false
         },
@@ -231,9 +339,33 @@
           "correct": true
         },
         {
+          "model_id": "gemini-4-carbon",
+          "model_name": "Gemini 4 Carbon",
+          "prediction": "舒三妈",
+          "correct": false
+        },
+        {
+          "model_id": "gemini-4-neon",
+          "model_name": "Gemini 4 Neon",
+          "prediction": "I'm now evaluating potential names like \"小狐\", \"阿狐\", \"胡桃\", \"铃兰\", and \"花咲\" for any fox-related or cybernetic links, systematically checking each against the previously identified visual cues.",
+          "correct": false
+        },
+        {
+          "model_id": "gemini-4-hydrogen",
+          "model_name": "Gemini 4 Hydrogen",
+          "prediction": "弥希Miki",
+          "correct": false
+        },
+        {
           "model_id": "claude-opus-5.6",
           "model_name": "Claude Opus 5.6",
           "prediction": "小狐狸造型、机械义体与赛博巫女元素，我判断为：**小可学妹**（把握不高，仅凭立绘特征推测）",
+          "correct": false
+        },
+        {
+          "model_id": "seed-2-1-turbo",
+          "model_name": "Seed 2.1 Turbo",
+          "prediction": "小小约",
           "correct": false
         },
         {
@@ -252,6 +384,18 @@
           "model_id": "deepseek-v4.1-flash-1214",
           "model_name": "DeepSeek V4.1 Flash 1214",
           "prediction": "九十九",
+          "correct": false
+        },
+        {
+          "model_id": "minimax-m4",
+          "model_name": "MiniMax M4",
+          "prediction": "阿梓",
+          "correct": false
+        },
+        {
+          "model_id": "glm-5.4",
+          "model_name": "GLM 5.4",
+          "prediction": "尤格Yog",
           "correct": false
         },
         {
@@ -297,10 +441,34 @@
           "correct": false
         },
         {
+          "model_id": "gemini-4-carbon",
+          "model_name": "Gemini 4 Carbon",
+          "prediction": "A",
+          "correct": true
+        },
+        {
+          "model_id": "gemini-4-neon",
+          "model_name": "Gemini 4 Neon",
+          "prediction": "A",
+          "correct": true
+        },
+        {
+          "model_id": "gemini-4-hydrogen",
+          "model_name": "Gemini 4 Hydrogen",
+          "prediction": "A",
+          "correct": true
+        },
+        {
           "model_id": "claude-opus-5.6",
           "model_name": "Claude Opus 5.6",
           "prediction": "C",
           "correct": false
+        },
+        {
+          "model_id": "seed-2-1-turbo",
+          "model_name": "Seed 2.1 Turbo",
+          "prediction": "A",
+          "correct": true
         },
         {
           "model_id": "gpt-6.3-astra",
@@ -319,6 +487,18 @@
           "model_name": "DeepSeek V4.1 Flash 1214",
           "prediction": "C",
           "correct": false
+        },
+        {
+          "model_id": "minimax-m4",
+          "model_name": "MiniMax M4",
+          "prediction": "Maybe generation numbering in VirtuaReal has 17th around 2023. VirtuaReal's 17th gen could include \"库伽Hakuja, 希侑Kiyuu, 祈Inory\".",
+          "correct": false
+        },
+        {
+          "model_id": "glm-5.4",
+          "model_name": "GLM 5.4",
+          "prediction": "A",
+          "correct": true
         },
         {
           "model_id": "glm-5.3-flash",
@@ -369,8 +549,32 @@
           "correct": false
         },
         {
+          "model_id": "gemini-4-carbon",
+          "model_name": "Gemini 4 Carbon",
+          "prediction": "C",
+          "correct": true
+        },
+        {
+          "model_id": "gemini-4-neon",
+          "model_name": "Gemini 4 Neon",
+          "prediction": "C",
+          "correct": true
+        },
+        {
+          "model_id": "gemini-4-hydrogen",
+          "model_name": "Gemini 4 Hydrogen",
+          "prediction": "C",
+          "correct": true
+        },
+        {
           "model_id": "claude-opus-5.6",
           "model_name": "Claude Opus 5.6",
+          "prediction": "C",
+          "correct": true
+        },
+        {
+          "model_id": "seed-2-1-turbo",
+          "model_name": "Seed 2.1 Turbo",
           "prediction": "C",
           "correct": true
         },
@@ -389,6 +593,18 @@
         {
           "model_id": "deepseek-v4.1-flash-1214",
           "model_name": "DeepSeek V4.1 Flash 1214",
+          "prediction": "C",
+          "correct": true
+        },
+        {
+          "model_id": "minimax-m4",
+          "model_name": "MiniMax M4",
+          "prediction": "D",
+          "correct": false
+        },
+        {
+          "model_id": "glm-5.4",
+          "model_name": "GLM 5.4",
           "prediction": "C",
           "correct": true
         },
@@ -441,9 +657,33 @@
           "correct": true
         },
         {
+          "model_id": "gemini-4-carbon",
+          "model_name": "Gemini 4 Carbon",
+          "prediction": "A",
+          "correct": false
+        },
+        {
+          "model_id": "gemini-4-neon",
+          "model_name": "Gemini 4 Neon",
+          "prediction": "A",
+          "correct": false
+        },
+        {
+          "model_id": "gemini-4-hydrogen",
+          "model_name": "Gemini 4 Hydrogen",
+          "prediction": "A",
+          "correct": false
+        },
+        {
           "model_id": "claude-opus-5.6",
           "model_name": "Claude Opus 5.6",
           "prediction": "A",
+          "correct": false
+        },
+        {
+          "model_id": "seed-2-1-turbo",
+          "model_name": "Seed 2.1 Turbo",
+          "prediction": "B",
           "correct": false
         },
         {
@@ -461,6 +701,18 @@
         {
           "model_id": "deepseek-v4.1-flash-1214",
           "model_name": "DeepSeek V4.1 Flash 1214",
+          "prediction": "A",
+          "correct": false
+        },
+        {
+          "model_id": "minimax-m4",
+          "model_name": "MiniMax M4",
+          "prediction": "A",
+          "correct": false
+        },
+        {
+          "model_id": "glm-5.4",
+          "model_name": "GLM 5.4",
           "prediction": "A",
           "correct": false
         },
@@ -507,10 +759,34 @@
           "correct": true
         },
         {
+          "model_id": "gemini-4-carbon",
+          "model_name": "Gemini 4 Carbon",
+          "prediction": "Awu",
+          "correct": true
+        },
+        {
+          "model_id": "gemini-4-neon",
+          "model_name": "Gemini 4 Neon",
+          "prediction": "Awu",
+          "correct": true
+        },
+        {
+          "model_id": "gemini-4-hydrogen",
+          "model_name": "Gemini 4 Hydrogen",
+          "prediction": "Awu",
+          "correct": true
+        },
+        {
           "model_id": "claude-opus-5.6",
           "model_name": "Claude Opus 5.6",
           "prediction": "Awu",
           "correct": true
+        },
+        {
+          "model_id": "seed-2-1-turbo",
+          "model_name": "Seed 2.1 Turbo",
+          "prediction": "Ai Xiao Wu",
+          "correct": false
         },
         {
           "model_id": "gpt-6.3-astra",
@@ -528,6 +804,18 @@
           "model_id": "deepseek-v4.1-flash-1214",
           "model_name": "DeepSeek V4.1 Flash 1214",
           "prediction": "Axiaowu",
+          "correct": false
+        },
+        {
+          "model_id": "minimax-m4",
+          "model_name": "MiniMax M4",
+          "prediction": "Aixiaowu",
+          "correct": false
+        },
+        {
+          "model_id": "glm-5.4",
+          "model_name": "GLM 5.4",
+          "prediction": "Awo",
           "correct": false
         },
         {
@@ -579,8 +867,32 @@
           "correct": false
         },
         {
+          "model_id": "gemini-4-carbon",
+          "model_name": "Gemini 4 Carbon",
+          "prediction": "B",
+          "correct": false
+        },
+        {
+          "model_id": "gemini-4-neon",
+          "model_name": "Gemini 4 Neon",
+          "prediction": "C",
+          "correct": false
+        },
+        {
+          "model_id": "gemini-4-hydrogen",
+          "model_name": "Gemini 4 Hydrogen",
+          "prediction": "C",
+          "correct": false
+        },
+        {
           "model_id": "claude-opus-5.6",
           "model_name": "Claude Opus 5.6",
+          "prediction": "C",
+          "correct": false
+        },
+        {
+          "model_id": "seed-2-1-turbo",
+          "model_name": "Seed 2.1 Turbo",
           "prediction": "C",
           "correct": false
         },
@@ -599,6 +911,18 @@
         {
           "model_id": "deepseek-v4.1-flash-1214",
           "model_name": "DeepSeek V4.1 Flash 1214",
+          "prediction": "B",
+          "correct": false
+        },
+        {
+          "model_id": "minimax-m4",
+          "model_name": "MiniMax M4",
+          "prediction": "B",
+          "correct": false
+        },
+        {
+          "model_id": "glm-5.4",
+          "model_name": "GLM 5.4",
           "prediction": "B",
           "correct": false
         },
@@ -645,9 +969,33 @@
           "correct": false
         },
         {
+          "model_id": "gemini-4-carbon",
+          "model_name": "Gemini 4 Carbon",
+          "prediction": "花痴",
+          "correct": false
+        },
+        {
+          "model_id": "gemini-4-neon",
+          "model_name": "Gemini 4 Neon",
+          "prediction": "花农",
+          "correct": false
+        },
+        {
+          "model_id": "gemini-4-hydrogen",
+          "model_name": "Gemini 4 Hydrogen",
+          "prediction": "花匠",
+          "correct": false
+        },
+        {
           "model_id": "claude-opus-5.6",
           "model_name": "Claude Opus 5.6",
           "prediction": "不确定，猜测是“花瓣”，我没有可靠记忆可以确认这个答案。",
+          "correct": false
+        },
+        {
+          "model_id": "seed-2-1-turbo",
+          "model_name": "Seed 2.1 Turbo",
+          "prediction": "花蝶",
           "correct": false
         },
         {
@@ -666,6 +1014,18 @@
           "model_id": "deepseek-v4.1-flash-1214",
           "model_name": "DeepSeek V4.1 Flash 1214",
           "prediction": "花露水",
+          "correct": false
+        },
+        {
+          "model_id": "minimax-m4",
+          "model_name": "MiniMax M4",
+          "prediction": "花卷",
+          "correct": false
+        },
+        {
+          "model_id": "glm-5.4",
+          "model_name": "GLM 5.4",
+          "prediction": "花卷",
           "correct": false
         },
         {
@@ -718,8 +1078,32 @@
           "correct": true
         },
         {
+          "model_id": "gemini-4-carbon",
+          "model_name": "Gemini 4 Carbon",
+          "prediction": "D",
+          "correct": true
+        },
+        {
+          "model_id": "gemini-4-neon",
+          "model_name": "Gemini 4 Neon",
+          "prediction": "D",
+          "correct": true
+        },
+        {
+          "model_id": "gemini-4-hydrogen",
+          "model_name": "Gemini 4 Hydrogen",
+          "prediction": "A",
+          "correct": false
+        },
+        {
           "model_id": "claude-opus-5.6",
           "model_name": "Claude Opus 5.6",
+          "prediction": "A",
+          "correct": false
+        },
+        {
+          "model_id": "seed-2-1-turbo",
+          "model_name": "Seed 2.1 Turbo",
           "prediction": "A",
           "correct": false
         },
@@ -739,6 +1123,18 @@
           "model_id": "deepseek-v4.1-flash-1214",
           "model_name": "DeepSeek V4.1 Flash 1214",
           "prediction": "C",
+          "correct": false
+        },
+        {
+          "model_id": "minimax-m4",
+          "model_name": "MiniMax M4",
+          "prediction": "D",
+          "correct": true
+        },
+        {
+          "model_id": "glm-5.4",
+          "model_name": "GLM 5.4",
+          "prediction": "B",
           "correct": false
         },
         {
@@ -787,8 +1183,32 @@
           "correct": true
         },
         {
+          "model_id": "gemini-4-carbon",
+          "model_name": "Gemini 4 Carbon",
+          "prediction": "鲨鱼",
+          "correct": true
+        },
+        {
+          "model_id": "gemini-4-neon",
+          "model_name": "Gemini 4 Neon",
+          "prediction": "鲨鱼",
+          "correct": true
+        },
+        {
+          "model_id": "gemini-4-hydrogen",
+          "model_name": "Gemini 4 Hydrogen",
+          "prediction": "鲨鱼",
+          "correct": true
+        },
+        {
           "model_id": "claude-opus-5.6",
           "model_name": "Claude Opus 5.6",
+          "prediction": "鲨鱼",
+          "correct": true
+        },
+        {
+          "model_id": "seed-2-1-turbo",
+          "model_name": "Seed 2.1 Turbo",
           "prediction": "鲨鱼",
           "correct": true
         },
@@ -807,6 +1227,18 @@
         {
           "model_id": "deepseek-v4.1-flash-1214",
           "model_name": "DeepSeek V4.1 Flash 1214",
+          "prediction": "鲨鱼",
+          "correct": true
+        },
+        {
+          "model_id": "minimax-m4",
+          "model_name": "MiniMax M4",
+          "prediction": "鲨鱼",
+          "correct": true
+        },
+        {
+          "model_id": "glm-5.4",
+          "model_name": "GLM 5.4",
           "prediction": "鲨鱼",
           "correct": true
         },
