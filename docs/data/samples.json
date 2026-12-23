@@ -954,9 +954,12 @@
       "target_status": "已毕业",
       "question": "VirtuaReal 成员 花留（Karu） 的粉丝通常被称为什么（或直播间粉丝勋章名是什么）？",
       "options": null,
-      "answer": "Fāfāmín (发发民)",
-      "answer_text": "Fāfāmín (发发民)",
+      "answer": "发发民",
+      "answer_text": "发发民",
       "acceptable_answers": [
+        "发发民",
+        "Fāfāmín",
+        "fafamin",
         "Fāfāmín (发发民)"
       ],
       "explanation": "花留（Karu） 的粉丝名/粉丝牌为「Fāfāmín (发发民)」。",

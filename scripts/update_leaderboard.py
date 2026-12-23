@@ -448,6 +448,7 @@ def main():
             "answer": it["answer"],
             "answer_text": it.get("answer_text", it["answer"]),
             "acceptable_answers": it.get("acceptable_answers", [it["answer"]]),
+            "required_answer_groups": it.get("required_answer_groups"),
             "explanation": it.get("explanation", ""),
             "image_path": img_rel,
         })

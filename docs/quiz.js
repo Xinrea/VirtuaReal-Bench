@@ -56,7 +56,7 @@
     return String(s)
       .trim()
       .toLowerCase()
-      .replace(/[\s·•\-_（）()【】\[\]「」『』《》"'，,。.、:：;；!！?？]+/g, '');
+      .replace(/[\s·•\-_（）()【】\[\]「」『』《》"'，,。.、:：;；!！?？*`#~]+/g, '');
   }
 
   // Exact match to scripts/evaluate_benchmark.py score_item()
@@ -67,6 +67,20 @@
     }
     const normP = normalizeQuizText(pred);
     if (!normP) return false;
+    if (Array.isArray(item.required_answer_groups) && item.required_answer_groups.length) {
+      for (const group of item.required_answer_groups) {
+        let matched = false;
+        for (const acc of group) {
+          const na = normalizeQuizText(acc);
+          if (na && (na === normP || (na.length >= 2 && normP.includes(na)))) {
+            matched = true;
+            break;
+          }
+        }
+        if (!matched) return false;
+      }
+      return true;
+    }
     const acceptable = Array.isArray(item.acceptable_answers) && item.acceptable_answers.length
       ? item.acceptable_answers
       : [item.answer];
@@ -430,13 +444,17 @@
       `;
     } else {
       const val = answered && rec ? rec.prediction : '';
+      const hasGroups = Array.isArray(item.required_answer_groups) && item.required_answer_groups.length > 0;
+      const placeholder = hasGroups
+        ? `请输入全部 ${item.required_answer_groups.length} 项答案（不限顺序，空格或顿号分隔，支持别名）...`
+        : '请输入你的答案（如成员中文名、英文艺名等）...';
       inputHtml = `
         <form class="quiz-qa-form" id="quiz-qa-form">
           <input
             type="text"
             id="quiz-qa-input"
             class="quiz-qa-input"
-            placeholder="请输入你的答案（如成员中文名、英文艺名等）..."
+            placeholder="${esc(placeholder)}"
             autocomplete="off"
             value="${esc(val)}"
             ${answered ? 'disabled' : ''}
@@ -453,9 +471,15 @@
         isMCQ && item.answer_text && item.answer_text !== item.answer
           ? `${item.answer}（${item.answer_text}）`
           : item.answer;
-      const aliases = !isMCQ && Array.isArray(item.acceptable_answers) && item.acceptable_answers.length > 1
-        ? `<p class="quiz-fb-aliases">可接受别名：${item.acceptable_answers.map((a) => `<code>${esc(a)}</code>`).join(' ')}</p>`
-        : '';
+      let aliases = '';
+      if (!isMCQ && Array.isArray(item.required_answer_groups) && item.required_answer_groups.length > 0) {
+        const groupDesc = item.required_answer_groups
+          .map((grp) => `<code>${esc(grp.join(' / '))}</code>`)
+          .join(' + ');
+        aliases = `<p class="quiz-fb-aliases">匹配规则（不限顺序，需包含全部 ${item.required_answer_groups.length} 项）：${groupDesc}</p>`;
+      } else if (!isMCQ && Array.isArray(item.acceptable_answers) && item.acceptable_answers.length > 1) {
+        aliases = `<p class="quiz-fb-aliases">可接受别名：${item.acceptable_answers.map((a) => `<code>${esc(a)}</code>`).join(' ')}</p>`;
+      }
       const hasMore = qState.cursor + 1 < qState.deck.length;
 
       feedbackHtml = `

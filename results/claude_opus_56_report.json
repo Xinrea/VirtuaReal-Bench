@@ -1,16 +1,16 @@
 {
   "overall": {
-    "correct": 329,
+    "correct": 331,
     "answered": 763,
     "total": 763,
-    "accuracy": 0.4312
+    "accuracy": 0.4338
   },
   "breadth_metrics": {
     "total_members_tested": 134,
     "members_with_at_least_1_correct": 126,
     "member_recall_rate": 0.9403,
-    "members_with_100pct_accuracy": 2,
-    "member_mastery_rate": 0.0149
+    "members_with_100pct_accuracy": 3,
+    "member_mastery_rate": 0.0224
   },
   "breakdown": {
     "modality": {
@@ -20,9 +20,9 @@
         "accuracy": 0.417
       },
       "text": {
-        "correct": 231,
+        "correct": 233,
         "total": 528,
-        "accuracy": 0.4375
+        "accuracy": 0.4413
       }
     },
     "question_type": {
@@ -32,9 +32,9 @@
         "accuracy": 0.4634
       },
       "short_answer": {
-        "correct": 38,
+        "correct": 40,
         "total": 135,
-        "accuracy": 0.2815
+        "accuracy": 0.2963
       }
     },
     "dimension": {
@@ -54,9 +54,9 @@
         "accuracy": 0.4667
       },
       "cross_member_reasoning": {
-        "correct": 10,
+        "correct": 12,
         "total": 28,
-        "accuracy": 0.3571
+        "accuracy": 0.4286
       },
       "identity_lore": {
         "correct": 47,
@@ -96,14 +96,14 @@
         "accuracy": 0.5
       },
       "hard": {
-        "correct": 112,
+        "correct": 113,
         "total": 310,
-        "accuracy": 0.3613
+        "accuracy": 0.3645
       },
       "medium": {
-        "correct": 110,
+        "correct": 111,
         "total": 239,
-        "accuracy": 0.4603
+        "accuracy": 0.4644
       }
     },
     "target_branch": {
@@ -113,9 +113,9 @@
         "accuracy": 0.6667
       },
       "VirtuaReal Link": {
-        "correct": 70,
+        "correct": 71,
         "total": 152,
-        "accuracy": 0.4605
+        "accuracy": 0.4671
       },
       "VirtuaReal Project": {
         "correct": 233,
@@ -123,9 +123,9 @@
         "accuracy": 0.4073
       },
       "VirtuaReal Star": {
-        "correct": 24,
+        "correct": 25,
         "total": 36,
-        "accuracy": 0.6667
+        "accuracy": 0.6944
       }
     },
     "target_status": {
@@ -150,14 +150,14 @@
         "accuracy": 0.3684
       },
       "已退出": {
-        "correct": 11,
+        "correct": 12,
         "total": 24,
-        "accuracy": 0.4583
+        "accuracy": 0.5
       },
       "活动中": {
-        "correct": 154,
+        "correct": 155,
         "total": 328,
-        "accuracy": 0.4695
+        "accuracy": 0.4726
       }
     }
   },

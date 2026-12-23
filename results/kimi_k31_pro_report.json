@@ -1,9 +1,9 @@
 {
   "overall": {
-    "correct": 468,
+    "correct": 469,
     "answered": 758,
     "total": 763,
-    "accuracy": 0.6134
+    "accuracy": 0.6147
   },
   "breadth_metrics": {
     "total_members_tested": 134,
@@ -20,9 +20,9 @@
         "accuracy": 0.7149
       },
       "text": {
-        "correct": 300,
+        "correct": 301,
         "total": 528,
-        "accuracy": 0.5682
+        "accuracy": 0.5701
       }
     },
     "question_type": {
@@ -32,9 +32,9 @@
         "accuracy": 0.6529
       },
       "short_answer": {
-        "correct": 58,
+        "correct": 59,
         "total": 135,
-        "accuracy": 0.4296
+        "accuracy": 0.437
       }
     },
     "dimension": {
@@ -54,9 +54,9 @@
         "accuracy": 0.4667
       },
       "cross_member_reasoning": {
-        "correct": 17,
+        "correct": 18,
         "total": 28,
-        "accuracy": 0.6071
+        "accuracy": 0.6429
       },
       "identity_lore": {
         "correct": 58,
@@ -96,9 +96,9 @@
         "accuracy": 0.743
       },
       "hard": {
-        "correct": 141,
+        "correct": 142,
         "total": 310,
-        "accuracy": 0.4548
+        "accuracy": 0.4581
       },
       "medium": {
         "correct": 168,
@@ -113,9 +113,9 @@
         "accuracy": 0.6667
       },
       "VirtuaReal Link": {
-        "correct": 96,
+        "correct": 97,
         "total": 152,
-        "accuracy": 0.6316
+        "accuracy": 0.6382
       },
       "VirtuaReal Project": {
         "correct": 342,
@@ -140,9 +140,9 @@
         "accuracy": 0.6667
       },
       "已毕业": {
-        "correct": 204,
+        "correct": 205,
         "total": 331,
-        "accuracy": 0.6163
+        "accuracy": 0.6193
       },
       "已解约": {
         "correct": 7,

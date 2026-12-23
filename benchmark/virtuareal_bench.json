@@ -14411,9 +14411,11 @@
       "target_status": "停止活动",
       "question": "VirtuaReal 成员 勺（Shaun） 的粉丝通常被称为什么（或直播间粉丝勋章名是什么）？",
       "options": null,
-      "answer": "小白薯 (\"little sweet potato\")",
-      "answer_text": "小白薯 (\"little sweet potato\")",
+      "answer": "小白薯",
+      "answer_text": "小白薯",
       "acceptable_answers": [
+        "小白薯",
+        "little sweet potato",
         "小白薯 (\"little sweet potato\")"
       ],
       "explanation": "勺（Shaun） 的粉丝名/粉丝牌为「小白薯 (\"little sweet potato\")」。",
@@ -14460,9 +14462,11 @@
       "target_status": "已毕业",
       "question": "VirtuaReal 成员 田野柴（Tanoshiba） 的粉丝通常被称为什么（或直播间粉丝勋章名是什么）？",
       "options": null,
-      "answer": "阿柴帮 (\"Achai Gang\")",
-      "answer_text": "阿柴帮 (\"Achai Gang\")",
+      "answer": "阿柴帮",
+      "answer_text": "阿柴帮",
       "acceptable_answers": [
+        "阿柴帮",
+        "Achai Gang",
         "阿柴帮 (\"Achai Gang\")"
       ],
       "explanation": "田野柴（Tanoshiba） 的粉丝名/粉丝牌为「阿柴帮 (\"Achai Gang\")」。",
@@ -14484,9 +14488,12 @@
       "target_status": "已毕业",
       "question": "VirtuaReal 成员 花留（Karu） 的粉丝通常被称为什么（或直播间粉丝勋章名是什么）？",
       "options": null,
-      "answer": "Fāfāmín (发发民)",
-      "answer_text": "Fāfāmín (发发民)",
+      "answer": "发发民",
+      "answer_text": "发发民",
       "acceptable_answers": [
+        "发发民",
+        "Fāfāmín",
+        "fafamin",
         "Fāfāmín (发发民)"
       ],
       "explanation": "花留（Karu） 的粉丝名/粉丝牌为「Fāfāmín (发发民)」。",
@@ -15204,7 +15211,18 @@
         "24期 泽音"
       ],
       "explanation": "VirtuaReal Project 二十四期生（2025年1月17日出道）仅泽音（Melody）一人出道，是唯一单人出道的一期。",
-      "evidence_source": "vrp.moe; zh.moegirl.org.cn"
+      "evidence_source": "vrp.moe; zh.moegirl.org.cn",
+      "required_answer_groups": [
+        [
+          "24期",
+          "二十四期",
+          "24"
+        ],
+        [
+          "泽音",
+          "Melody"
+        ]
+      ]
     },
     {
       "id": "VRB-0515",
@@ -15309,7 +15327,17 @@
         "Eine、Ruki"
       ],
       "explanation": "VirtuaReal Project 一期生共有两位成员：艾因（Eine）与琉绮（Ruki）。",
-      "evidence_source": "vrp.moe; zh.wikipedia.org"
+      "evidence_source": "vrp.moe; zh.wikipedia.org",
+      "required_answer_groups": [
+        [
+          "艾因",
+          "Eine"
+        ],
+        [
+          "琉绮",
+          "Ruki"
+        ]
+      ]
     },
     {
       "id": "VRB-0519",
@@ -15342,7 +15370,31 @@
         "恬豆、梨安、沐霖、又一"
       ],
       "explanation": "四禧丸子由恬豆（Bekki）、梨安（Lian）、沐霂（Queenie）与又一（Yoyi）四位成员组成。",
-      "evidence_source": "vrp.moe; zh.moegirl.org.cn"
+      "evidence_source": "vrp.moe; zh.moegirl.org.cn",
+      "required_answer_groups": [
+        [
+          "恬豆",
+          "Bekki",
+          "恬豆发芽了"
+        ],
+        [
+          "梨安",
+          "Lian",
+          "梨安不迷路"
+        ],
+        [
+          "沐霂",
+          "Mumu",
+          "Queenie",
+          "沐霂是Mumu",
+          "沐霖"
+        ],
+        [
+          "又一",
+          "Yoyi",
+          "又一充电中"
+        ]
+      ]
     },
     {
       "id": "VRB-0520",
@@ -15384,7 +15436,15 @@
         "Kismet INTRO"
       ],
       "explanation": "二十期生分为 Kismet（弥月、入福步、离枝、月沢）与 INTRO（库拉乌、晴一、蜜言、漆羽）两个组合。",
-      "evidence_source": "zh.wikipedia.org; zh.moegirl.org.cn"
+      "evidence_source": "zh.wikipedia.org; zh.moegirl.org.cn",
+      "required_answer_groups": [
+        [
+          "Kismet"
+        ],
+        [
+          "INTRO"
+        ]
+      ]
     },
     {
       "id": "VRB-0521",
@@ -15416,7 +15476,26 @@
         "小松绿、四时小路、羽啾、枝堇"
       ],
       "explanation": "VirtuaReal Project 二十八期生（2026年8月出道）成员为灯羽啾/羽啾（Chu2u）、枝堇（Sumire）、小松绿（Viridis）与四时小路（Komichi）。",
-      "evidence_source": "vrp.moe; zh.moegirl.org.cn"
+      "evidence_source": "vrp.moe; zh.moegirl.org.cn",
+      "required_answer_groups": [
+        [
+          "灯羽啾",
+          "羽啾",
+          "Chu2u"
+        ],
+        [
+          "枝堇",
+          "Sumire"
+        ],
+        [
+          "小松绿",
+          "Viridis"
+        ],
+        [
+          "四时小路",
+          "Komichi"
+        ]
+      ]
     },
     {
       "id": "VRB-0522",
@@ -15499,7 +15578,17 @@
         "Eli、Lynn"
       ],
       "explanation": "超V学园中林伊（Eli，学号01）是姐姐，林玲（Lynn，学号00）是双胞胎妹妹。",
-      "evidence_source": "zh.moegirl.org.cn"
+      "evidence_source": "zh.moegirl.org.cn",
+      "required_answer_groups": [
+        [
+          "林伊",
+          "Eli"
+        ],
+        [
+          "林玲",
+          "Lynn"
+        ]
+      ]
     },
     {
       "id": "VRB-0525",
@@ -15616,7 +15705,17 @@
         "hanser、泠鸢yousa"
       ],
       "explanation": "泠鸢yousa（2023年7月）与 hanser（2023年12月/2024年3月）在合约到期后先后退出 VirtuaReal Star。",
-      "evidence_source": "zh.wikipedia.org; vrp.moe"
+      "evidence_source": "zh.wikipedia.org; vrp.moe",
+      "required_answer_groups": [
+        [
+          "泠鸢yousa",
+          "泠鸢",
+          "yousa"
+        ],
+        [
+          "hanser"
+        ]
+      ]
     }
   ]
 }

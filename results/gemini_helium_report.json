@@ -1,9 +1,9 @@
 {
   "overall": {
-    "correct": 309,
+    "correct": 310,
     "answered": 752,
     "total": 763,
-    "accuracy": 0.405
+    "accuracy": 0.4063
   },
   "breadth_metrics": {
     "total_members_tested": 134,
@@ -20,9 +20,9 @@
         "accuracy": 0.3915
       },
       "text": {
-        "correct": 217,
+        "correct": 218,
         "total": 528,
-        "accuracy": 0.411
+        "accuracy": 0.4129
       }
     },
     "question_type": {
@@ -32,9 +32,9 @@
         "accuracy": 0.4443
       },
       "short_answer": {
-        "correct": 30,
+        "correct": 31,
         "total": 135,
-        "accuracy": 0.2222
+        "accuracy": 0.2296
       }
     },
     "dimension": {
@@ -54,9 +54,9 @@
         "accuracy": 0.4
       },
       "cross_member_reasoning": {
-        "correct": 11,
+        "correct": 12,
         "total": 28,
-        "accuracy": 0.3929
+        "accuracy": 0.4286
       },
       "identity_lore": {
         "correct": 42,
@@ -101,9 +101,9 @@
         "accuracy": 0.3097
       },
       "medium": {
-        "correct": 104,
+        "correct": 105,
         "total": 239,
-        "accuracy": 0.4351
+        "accuracy": 0.4393
       }
     },
     "target_branch": {
@@ -113,9 +113,9 @@
         "accuracy": 0.3333
       },
       "VirtuaReal Link": {
-        "correct": 69,
+        "correct": 70,
         "total": 152,
-        "accuracy": 0.4539
+        "accuracy": 0.4605
       },
       "VirtuaReal Project": {
         "correct": 217,
@@ -155,9 +155,9 @@
         "accuracy": 0.625
       },
       "活动中": {
-        "correct": 130,
+        "correct": 131,
         "total": 328,
-        "accuracy": 0.3963
+        "accuracy": 0.3994
       }
     }
   },

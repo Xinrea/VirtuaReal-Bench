@@ -28,8 +28,8 @@ def normalize_text(s):
     if s is None:
         return ""
     s = str(s).strip().lower()
-    # Remove spaces and common punctuation for robust Chinese/English matching
-    s = re.sub(r"[\s·•\-_（）()【】\[\]「」『』《》\"'，,。.、:：;；!！?？]+", "", s)
+    # Remove spaces, Markdown formatting, and common punctuation for robust Chinese/English matching
+    s = re.sub(r"[\s·•\-_（）()【】\[\]「」『』《》\"'，,。.、:：;；!！?？*`#~]+", "", s)
     return s
 
 
@@ -70,6 +70,18 @@ def score_item(item, pred):
         norm_p = normalize_text(pred)
         if not norm_p:
             return False
+        req_groups = item.get("required_answer_groups")
+        if req_groups:
+            for group in req_groups:
+                matched = False
+                for acc in group:
+                    na = normalize_text(acc)
+                    if na and (na == norm_p or (len(na) >= 2 and na in norm_p)):
+                        matched = True
+                        break
+                if not matched:
+                    return False
+            return True
         for acc in item.get("acceptable_answers", [item["answer"]]):
             na = normalize_text(acc)
             if na and (na == norm_p or (len(na) >= 2 and na in norm_p)):
