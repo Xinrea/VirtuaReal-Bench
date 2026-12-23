@@ -308,7 +308,7 @@
 {"id": "VRB-0308", "modality": "text", "question_type": "short_answer", "dimension": "identity_lore", "prediction": "勾檀Mayumi", "prompt_tokens": 319, "completion_tokens": 698, "error": null}
 {"id": "VRB-0309", "modality": "text", "question_type": "multiple_choice", "dimension": "identity_lore", "prediction": "A", "prompt_tokens": 384, "completion_tokens": 190, "error": null}
 {"id": "VRB-0310", "modality": "text", "question_type": "multiple_choice", "dimension": "identity_lore", "prediction": "A", "prompt_tokens": 350, "completion_tokens": 666, "error": null}
-{"id": "VRB-0311", "modality": "text", "question_type": "short_answer", "dimension": "identity_lore", "prediction": "阿梓从小就很可爱", "prompt_tokens": 268, "completion_tokens": 1462, "error": null}
+{"id": "VRB-0311", "modality": "text", "question_type": "short_answer", "dimension": "identity_lore", "prediction": "雾深", "prompt_tokens": 340, "completion_tokens": 1508, "error": null}
 {"id": "VRB-0312", "modality": "text", "question_type": "multiple_choice", "dimension": "identity_lore", "prediction": "C", "prompt_tokens": 390, "completion_tokens": 126, "error": null}
 {"id": "VRB-0313", "modality": "text", "question_type": "multiple_choice", "dimension": "identity_lore", "prediction": "C", "prompt_tokens": 371, "completion_tokens": 151, "error": null}
 {"id": "VRB-0314", "modality": "text", "question_type": "short_answer", "dimension": "identity_lore", "prediction": "1st", "prompt_tokens": 338, "completion_tokens": 3072, "error": null}

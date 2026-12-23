@@ -308,7 +308,7 @@
 {"id": "VRB-0308", "modality": "text", "question_type": "short_answer", "dimension": "identity_lore", "prediction": "千春", "prompt_tokens": 228, "completion_tokens": 624, "error": null}
 {"id": "VRB-0309", "modality": "text", "question_type": "multiple_choice", "dimension": "identity_lore", "prediction": "C", "prompt_tokens": 304, "completion_tokens": 182, "error": null}
 {"id": "VRB-0310", "modality": "text", "question_type": "multiple_choice", "dimension": "identity_lore", "prediction": "A", "prompt_tokens": 269, "completion_tokens": 263, "error": null}
-{"id": "VRB-0311", "modality": "text", "question_type": "short_answer", "dimension": "identity_lore", "prediction": "桃星（Tocci）", "prompt_tokens": 164, "completion_tokens": 184, "error": null}
+{"id": "VRB-0311", "modality": "text", "question_type": "short_answer", "dimension": "identity_lore", "prediction": "七海", "prompt_tokens": 250, "completion_tokens": 261, "error": null}
 {"id": "VRB-0312", "modality": "text", "question_type": "multiple_choice", "dimension": "identity_lore", "prediction": "C", "prompt_tokens": 303, "completion_tokens": 238, "error": null}
 {"id": "VRB-0313", "modality": "text", "question_type": "multiple_choice", "dimension": "identity_lore", "prediction": "C", "prompt_tokens": 292, "completion_tokens": 167, "error": null}
 {"id": "VRB-0314", "modality": "text", "question_type": "short_answer", "dimension": "identity_lore", "prediction": "田野柴", "prompt_tokens": 250, "completion_tokens": 736, "error": null}

@@ -308,7 +308,7 @@
 {"id": "VRB-0308", "modality": "text", "question_type": "short_answer", "dimension": "identity_lore", "prediction": "桃星_Tocci（不太确定，此为推测）", "prompt_tokens": 344, "completion_tokens": 852, "error": null}
 {"id": "VRB-0309", "modality": "text", "question_type": "multiple_choice", "dimension": "identity_lore", "prediction": "这段设定的关键词是招财猫、聚宝盆、金币和打工。\n\nVirtuaReal 成员中，吉吉（Kiti）的形象是招财猫，名字“吉吉”也带有吉利的寓意，英文名 Kiti 与 kitty 谐音，与设定相符。其余选项中，桃濑雪绘、九十九和狩砂的设定据我所知都与招财猫无关。\n\n**C**", "prompt_tokens": 450, "completion_tokens": 148, "error": null}
 {"id": "VRB-0310", "modality": "text", "question_type": "multiple_choice", "dimension": "identity_lore", "prediction": "A", "prompt_tokens": 405, "completion_tokens": 211, "error": null}
-{"id": "VRB-0311", "modality": "text", "question_type": "short_answer", "dimension": "identity_lore", "prediction": "泽音Melody", "prompt_tokens": 242, "completion_tokens": 278, "error": null}
+{"id": "VRB-0311", "modality": "text", "question_type": "short_answer", "dimension": "identity_lore", "prediction": "弥希Miki", "prompt_tokens": 387, "completion_tokens": 750, "error": null}
 {"id": "VRB-0312", "modality": "text", "question_type": "multiple_choice", "dimension": "identity_lore", "prediction": "C", "prompt_tokens": 434, "completion_tokens": 3, "error": null}
 {"id": "VRB-0313", "modality": "text", "question_type": "multiple_choice", "dimension": "identity_lore", "prediction": "C", "prompt_tokens": 429, "completion_tokens": 185, "error": null}
 {"id": "VRB-0314", "modality": "text", "question_type": "short_answer", "dimension": "identity_lore", "prediction": "惑姬Waku（凭印象推断，不能完全确定）", "prompt_tokens": 370, "completion_tokens": 658, "error": null}

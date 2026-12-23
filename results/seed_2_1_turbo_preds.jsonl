@@ -308,7 +308,7 @@
 {"id": "VRB-0308", "modality": "text", "question_type": "short_answer", "dimension": "identity_lore", "prediction": "田野柴", "prompt_tokens": 218, "completion_tokens": 2, "error": null}
 {"id": "VRB-0309", "modality": "text", "question_type": "multiple_choice", "dimension": "identity_lore", "prediction": "C", "prompt_tokens": 304, "completion_tokens": 1, "error": null}
 {"id": "VRB-0310", "modality": "text", "question_type": "multiple_choice", "dimension": "identity_lore", "prediction": "B", "prompt_tokens": 272, "completion_tokens": 1, "error": null}
-{"id": "VRB-0311", "modality": "text", "question_type": "short_answer", "dimension": "identity_lore", "prediction": "阿萨Aza", "prompt_tokens": 165, "completion_tokens": 4, "error": null}
+{"id": "VRB-0311", "modality": "text", "question_type": "short_answer", "dimension": "identity_lore", "prediction": "星弥Hoshimi", "prompt_tokens": 252, "completion_tokens": 5, "error": null}
 {"id": "VRB-0312", "modality": "text", "question_type": "multiple_choice", "dimension": "identity_lore", "prediction": "C", "prompt_tokens": 291, "completion_tokens": 1, "error": null}
 {"id": "VRB-0313", "modality": "text", "question_type": "multiple_choice", "dimension": "identity_lore", "prediction": "C", "prompt_tokens": 287, "completion_tokens": 1, "error": null}
 {"id": "VRB-0314", "modality": "text", "question_type": "short_answer", "dimension": "identity_lore", "prediction": "菜菜子", "prompt_tokens": 236, "completion_tokens": 3, "error": null}

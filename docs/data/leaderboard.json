@@ -4,7 +4,7 @@
     "short_name": "VR-Bench",
     "version": "v1.1",
     "data_cutoff": "2026-12-22",
-    "generated_at": "2026-12-23T01:22:45Z",
+    "generated_at": "2026-12-23T01:29:43Z",
     "repository": "https://github.com/Xinrea/VirtuaReal-Bench",
     "total_questions": 763,
     "total_members": 134,
@@ -350,8 +350,8 @@
         "zero_hit_members": 3
       },
       "run_metadata": {
-        "total_prompt_tokens": 243450,
-        "total_completion_tokens": 6600,
+        "total_prompt_tokens": 243516,
+        "total_completion_tokens": 6601,
         "api_errors": 0,
         "elapsed_seconds": 70.35
       },
@@ -607,8 +607,8 @@
         "zero_hit_members": 2
       },
       "run_metadata": {
-        "total_prompt_tokens": 403714,
-        "total_completion_tokens": 10681,
+        "total_prompt_tokens": 403800,
+        "total_completion_tokens": 9854,
         "api_errors": 0,
         "elapsed_seconds": 699.15
       },
@@ -868,8 +868,8 @@
         "zero_hit_members": 3
       },
       "run_metadata": {
-        "total_prompt_tokens": 403714,
-        "total_completion_tokens": 324791,
+        "total_prompt_tokens": 403800,
+        "total_completion_tokens": 324868,
         "api_errors": 0,
         "elapsed_seconds": 567.03
       },
@@ -1124,8 +1124,8 @@
         "zero_hit_members": 7
       },
       "run_metadata": {
-        "total_prompt_tokens": 403714,
-        "total_completion_tokens": 187958,
+        "total_prompt_tokens": 403800,
+        "total_completion_tokens": 187657,
         "api_errors": 0,
         "elapsed_seconds": 300.5
       },
@@ -1381,8 +1381,8 @@
         "zero_hit_members": 8
       },
       "run_metadata": {
-        "total_prompt_tokens": 314411,
-        "total_completion_tokens": 185448,
+        "total_prompt_tokens": 314556,
+        "total_completion_tokens": 185920,
         "api_errors": 0,
         "elapsed_seconds": 362.37
       },
@@ -1639,8 +1639,8 @@
         "zero_hit_members": 6
       },
       "run_metadata": {
-        "total_prompt_tokens": 448304,
-        "total_completion_tokens": 1165,
+        "total_prompt_tokens": 448391,
+        "total_completion_tokens": 1166,
         "api_errors": 0,
         "elapsed_seconds": 112.69
       },
@@ -1896,8 +1896,8 @@
         "zero_hit_members": 9
       },
       "run_metadata": {
-        "total_prompt_tokens": 236578,
-        "total_completion_tokens": 39748,
+        "total_prompt_tokens": 236690,
+        "total_completion_tokens": 39750,
         "api_errors": 0,
         "elapsed_seconds": 325.44
       },
@@ -2153,7 +2153,7 @@
         "zero_hit_members": 10
       },
       "run_metadata": {
-        "total_prompt_tokens": 403714,
+        "total_prompt_tokens": 403800,
         "total_completion_tokens": 100124,
         "api_errors": 0,
         "elapsed_seconds": 145.61
@@ -2408,7 +2408,7 @@
         "zero_hit_members": 14
       },
       "run_metadata": {
-        "total_prompt_tokens": 178223,
+        "total_prompt_tokens": 178295,
         "total_completion_tokens": 1936,
         "api_errors": 0,
         "elapsed_seconds": 38.91
@@ -2661,8 +2661,8 @@
         "zero_hit_members": 16
       },
       "run_metadata": {
-        "total_prompt_tokens": 323671,
-        "total_completion_tokens": 497461,
+        "total_prompt_tokens": 323743,
+        "total_completion_tokens": 497507,
         "api_errors": 0,
         "elapsed_seconds": 402.0
       },
@@ -2914,8 +2914,8 @@
         "zero_hit_members": 9
       },
       "run_metadata": {
-        "total_prompt_tokens": 231412,
-        "total_completion_tokens": 36170,
+        "total_prompt_tokens": 231491,
+        "total_completion_tokens": 36081,
         "api_errors": 0,
         "elapsed_seconds": 73.66
       },
@@ -3167,8 +3167,8 @@
         "zero_hit_members": 14
       },
       "run_metadata": {
-        "total_prompt_tokens": 231486,
-        "total_completion_tokens": 44691,
+        "total_prompt_tokens": 231565,
+        "total_completion_tokens": 43997,
         "api_errors": 0,
         "elapsed_seconds": 124.36
       },
@@ -3393,7 +3393,7 @@
         "zero_hit_members": 26
       },
       "run_metadata": {
-        "total_prompt_tokens": 85881,
+        "total_prompt_tokens": 85953,
         "total_completion_tokens": 1311,
         "api_errors": 0,
         "elapsed_seconds": 162.62

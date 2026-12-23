@@ -308,7 +308,7 @@
 {"id": "VRB-0308", "modality": "text", "question_type": "short_answer", "dimension": "identity_lore", "prediction": "千幽Chiyu", "prompt_tokens": 195, "completion_tokens": 154, "error": null}
 {"id": "VRB-0309", "modality": "text", "question_type": "multiple_choice", "dimension": "identity_lore", "prediction": "B", "prompt_tokens": 271, "completion_tokens": 3, "error": null}
 {"id": "VRB-0310", "modality": "text", "question_type": "multiple_choice", "dimension": "identity_lore", "prediction": "A", "prompt_tokens": 232, "completion_tokens": 3, "error": null}
-{"id": "VRB-0311", "modality": "text", "question_type": "short_answer", "dimension": "identity_lore", "prediction": "尤格Yog", "prompt_tokens": 139, "completion_tokens": 150, "error": null}
+{"id": "VRB-0311", "modality": "text", "question_type": "short_answer", "dimension": "identity_lore", "prediction": "早稻叽\n\n（注：该设定描述的成员为 **早稻叽**，英文艺名 **Ryoko**？——）\n\n更正：该简介对应的成员是 **千幽Chiyuu**？不确定时以官方设定为准：**早稻叽**。", "prompt_tokens": 218, "completion_tokens": 61, "error": null}
 {"id": "VRB-0312", "modality": "text", "question_type": "multiple_choice", "dimension": "identity_lore", "prediction": "C", "prompt_tokens": 268, "completion_tokens": 3, "error": null}
 {"id": "VRB-0313", "modality": "text", "question_type": "multiple_choice", "dimension": "identity_lore", "prediction": "C", "prompt_tokens": 253, "completion_tokens": 3, "error": null}
 {"id": "VRB-0314", "modality": "text", "question_type": "short_answer", "dimension": "identity_lore", "prediction": "**喵月（Nyau）**\n\n（设定中“环绕十六盏小夜灯”“化身流泪猫猫头”等均对应这位来自妖怪国度的调查员喵月。）", "prompt_tokens": 215, "completion_tokens": 957, "error": null}

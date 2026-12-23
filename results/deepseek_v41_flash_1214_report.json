@@ -164,7 +164,7 @@
   "run_metadata": {
     "model": "deepseek/deepseek-v4.1-flash-1214",
     "benchmark": "/home/antigravity/virtuareal_benchmark/benchmark/virtuareal_bench_full.jsonl",
-    "total_prompt_tokens": 178223,
+    "total_prompt_tokens": 178295,
     "total_completion_tokens": 1936,
     "api_errors": 0,
     "elapsed_seconds": 38.91

@@ -166,8 +166,8 @@
     "benchmark": "benchmark/virtuareal_bench_full.jsonl",
     "reasoning_effort": "minimal",
     "max_tokens": 1024,
-    "total_prompt_tokens": 231486,
-    "total_completion_tokens": 44691,
+    "total_prompt_tokens": 231565,
+    "total_completion_tokens": 43997,
     "api_errors": 0,
     "elapsed_seconds": 124.36
   }
