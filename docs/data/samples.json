@@ -105,6 +105,12 @@
           "model_name": "MiMo V2.6 Pro",
           "prediction": "A",
           "correct": false
+        },
+        {
+          "model_id": "mimo-v2.6-flash",
+          "model_name": "MiMo V2.6 Flash",
+          "prediction": "C",
+          "correct": true
         }
       ]
     },
@@ -214,6 +220,12 @@
           "model_name": "MiMo V2.6 Pro",
           "prediction": "B",
           "correct": true
+        },
+        {
+          "model_id": "mimo-v2.6-flash",
+          "model_name": "MiMo V2.6 Flash",
+          "prediction": "C",
+          "correct": false
         }
       ]
     },
@@ -322,6 +334,12 @@
           "model_name": "MiMo V2.6 Pro",
           "prediction": "C",
           "correct": false
+        },
+        {
+          "model_id": "mimo-v2.6-flash",
+          "model_name": "MiMo V2.6 Flash",
+          "prediction": "C",
+          "correct": false
         }
       ]
     },
@@ -426,6 +444,12 @@
           "model_id": "mimo-v2.6-pro",
           "model_name": "MiMo V2.6 Pro",
           "prediction": "艾因 (Ein)",
+          "correct": false
+        },
+        {
+          "model_id": "mimo-v2.6-flash",
+          "model_name": "MiMo V2.6 Flash",
+          "prediction": "星弥 Hoshimi",
           "correct": false
         }
       ]
@@ -533,6 +557,12 @@
         {
           "model_id": "mimo-v2.6-pro",
           "model_name": "MiMo V2.6 Pro",
+          "prediction": "B",
+          "correct": false
+        },
+        {
+          "model_id": "mimo-v2.6-flash",
+          "model_name": "MiMo V2.6 Flash",
           "prediction": "B",
           "correct": false
         },
@@ -651,6 +681,12 @@
           "correct": true
         },
         {
+          "model_id": "mimo-v2.6-flash",
+          "model_name": "MiMo V2.6 Flash",
+          "prediction": "D",
+          "correct": false
+        },
+        {
           "model_id": "deepseek-v4-pro-0813",
           "model_name": "DeepSeek V4 Pro 0813",
           "prediction": "D",
@@ -765,6 +801,12 @@
           "correct": false
         },
         {
+          "model_id": "mimo-v2.6-flash",
+          "model_name": "MiMo V2.6 Flash",
+          "prediction": "A",
+          "correct": false
+        },
+        {
           "model_id": "deepseek-v4-pro-0813",
           "model_name": "DeepSeek V4 Pro 0813",
           "prediction": "C",
@@ -870,6 +912,12 @@
           "model_id": "mimo-v2.6-pro",
           "model_name": "MiMo V2.6 Pro",
           "prediction": "Aiwu",
+          "correct": false
+        },
+        {
+          "model_id": "mimo-v2.6-flash",
+          "model_name": "MiMo V2.6 Flash",
+          "prediction": "Aixiaowu",
           "correct": false
         },
         {
@@ -987,6 +1035,12 @@
           "correct": false
         },
         {
+          "model_id": "mimo-v2.6-flash",
+          "model_name": "MiMo V2.6 Flash",
+          "prediction": "C",
+          "correct": false
+        },
+        {
           "model_id": "deepseek-v4-pro-0813",
           "model_name": "DeepSeek V4 Pro 0813",
           "prediction": "C",
@@ -1095,6 +1149,12 @@
           "model_id": "mimo-v2.6-pro",
           "model_name": "MiMo V2.6 Pro",
           "prediction": "花留（Karu）的粉丝通常被称为\"花粉\"，直播间粉丝勋章名为\"花粉\"。",
+          "correct": false
+        },
+        {
+          "model_id": "mimo-v2.6-flash",
+          "model_name": "MiMo V2.6 Flash",
+          "prediction": "花留（Karu）的粉丝通常被称为**“花火”**（直播间粉丝勋章名为“花火”）。",
           "correct": false
         },
         {
@@ -1213,6 +1273,12 @@
           "correct": false
         },
         {
+          "model_id": "mimo-v2.6-flash",
+          "model_name": "MiMo V2.6 Flash",
+          "prediction": "D",
+          "correct": true
+        },
+        {
           "model_id": "deepseek-v4-pro-0813",
           "model_name": "DeepSeek V4 Pro 0813",
           "prediction": "D",
@@ -1320,6 +1386,12 @@
         {
           "model_id": "mimo-v2.6-pro",
           "model_name": "MiMo V2.6 Pro",
+          "prediction": "鲨鱼",
+          "correct": true
+        },
+        {
+          "model_id": "mimo-v2.6-flash",
+          "model_name": "MiMo V2.6 Flash",
           "prediction": "鲨鱼",
           "correct": true
         },
