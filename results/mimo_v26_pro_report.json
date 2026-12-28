@@ -1,0 +1,174 @@
+{
+  "overall": {
+    "correct": 240,
+    "answered": 763,
+    "total": 763,
+    "accuracy": 0.3145
+  },
+  "breadth_metrics": {
+    "total_members_tested": 134,
+    "members_with_at_least_1_correct": 119,
+    "member_recall_rate": 0.8881,
+    "members_with_100pct_accuracy": 0,
+    "member_mastery_rate": 0.0
+  },
+  "breakdown": {
+    "modality": {
+      "multimodal": {
+        "correct": 70,
+        "total": 235,
+        "accuracy": 0.2979
+      },
+      "text": {
+        "correct": 170,
+        "total": 528,
+        "accuracy": 0.322
+      }
+    },
+    "question_type": {
+      "multiple_choice": {
+        "correct": 231,
+        "total": 628,
+        "accuracy": 0.3678
+      },
+      "short_answer": {
+        "correct": 9,
+        "total": 135,
+        "accuracy": 0.0667
+      }
+    },
+    "dimension": {
+      "affiliation_generation": {
+        "correct": 45,
+        "total": 134,
+        "accuracy": 0.3358
+      },
+      "appearance_visual": {
+        "correct": 50,
+        "total": 136,
+        "accuracy": 0.3676
+      },
+      "creator_community": {
+        "correct": 7,
+        "total": 30,
+        "accuracy": 0.2333
+      },
+      "cross_member_reasoning": {
+        "correct": 4,
+        "total": 28,
+        "accuracy": 0.1429
+      },
+      "identity_lore": {
+        "correct": 38,
+        "total": 113,
+        "accuracy": 0.3363
+      },
+      "mm_name_to_grid": {
+        "correct": 10,
+        "total": 33,
+        "accuracy": 0.303
+      },
+      "mm_tachie_to_affiliation": {
+        "correct": 10,
+        "total": 34,
+        "accuracy": 0.2941
+      },
+      "mm_tachie_to_member": {
+        "correct": 50,
+        "total": 168,
+        "accuracy": 0.2976
+      },
+      "name_mapping": {
+        "correct": 16,
+        "total": 47,
+        "accuracy": 0.3404
+      },
+      "profile_attributes": {
+        "correct": 10,
+        "total": 40,
+        "accuracy": 0.25
+      }
+    },
+    "difficulty": {
+      "easy": {
+        "correct": 67,
+        "total": 214,
+        "accuracy": 0.3131
+      },
+      "hard": {
+        "correct": 100,
+        "total": 310,
+        "accuracy": 0.3226
+      },
+      "medium": {
+        "correct": 73,
+        "total": 239,
+        "accuracy": 0.3054
+      }
+    },
+    "target_branch": {
+      "Multi-Branch": {
+        "correct": 0,
+        "total": 3,
+        "accuracy": 0.0
+      },
+      "VirtuaReal Link": {
+        "correct": 53,
+        "total": 152,
+        "accuracy": 0.3487
+      },
+      "VirtuaReal Project": {
+        "correct": 175,
+        "total": 572,
+        "accuracy": 0.3059
+      },
+      "VirtuaReal Star": {
+        "correct": 12,
+        "total": 36,
+        "accuracy": 0.3333
+      }
+    },
+    "target_status": {
+      "Mixed": {
+        "correct": 1,
+        "total": 16,
+        "accuracy": 0.0625
+      },
+      "停止活动": {
+        "correct": 15,
+        "total": 45,
+        "accuracy": 0.3333
+      },
+      "已毕业": {
+        "correct": 99,
+        "total": 331,
+        "accuracy": 0.2991
+      },
+      "已解约": {
+        "correct": 8,
+        "total": 19,
+        "accuracy": 0.4211
+      },
+      "已退出": {
+        "correct": 10,
+        "total": 24,
+        "accuracy": 0.4167
+      },
+      "活动中": {
+        "correct": 107,
+        "total": 328,
+        "accuracy": 0.3262
+      }
+    }
+  },
+  "run_metadata": {
+    "model": "mimo-v2.6-pro",
+    "provider": "Xiaomi MiMo (api.xiaomimimo.com, pay-as-you-go)",
+    "benchmark": "benchmark/virtuareal_bench_full.jsonl",
+    "max_tokens": 128,
+    "total_prompt_tokens": 207995,
+    "total_completion_tokens": 9669,
+    "api_errors": 0,
+    "elapsed_seconds": 60.56
+  }
+}
