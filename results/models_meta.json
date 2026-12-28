@@ -182,6 +182,48 @@
     "notes": "Text-only model evaluated on the full 528-question text split (100% coverage of all 134 members)."
   },
   {
+    "id": "mimo-v2.6-pro",
+    "name": "MiMo V2.6 Pro",
+    "model_id": "xiaomi/mimo-v2.6-pro",
+    "organization": "Xiaomi",
+    "type": "model",
+    "eval_scope": "full",
+    "modalities": ["text", "vision"],
+    "eval_date": "2026-12-29",
+    "runner": "Xiaomi MiMo API (temp=0, thinking=disabled)",
+    "report_file": "mimo_v26_pro_report.json",
+    "preds_file": "mimo_v26_pro_preds.jsonl",
+    "notes": "Zero-shot evaluation across all 528 text and 235 multimodal items via Xiaomi MiMo pay-as-you-go API (api.xiaomimimo.com/v1, temp=0, deep-thinking disabled to match leaderboard protocol)."
+  },
+  {
+    "id": "mimo-v2.6-flash",
+    "name": "MiMo V2.6 Flash",
+    "model_id": "xiaomi/mimo-v2.6-flash",
+    "organization": "Xiaomi",
+    "type": "model",
+    "eval_scope": "full",
+    "modalities": ["text", "vision"],
+    "eval_date": "2026-12-29",
+    "runner": "Xiaomi MiMo API (temp=0, thinking=disabled)",
+    "report_file": "mimo_v26_flash_report.json",
+    "preds_file": "mimo_v26_flash_preds.jsonl",
+    "notes": "Zero-shot evaluation across all 528 text and 235 multimodal items via Xiaomi MiMo pay-as-you-go API (api.xiaomimimo.com/v1, temp=0, deep-thinking disabled to match leaderboard protocol)."
+  },
+  {
+    "id": "mimo-v2.6-pro-ultraspeed",
+    "name": "MiMo V2.6 Pro Ultraspeed",
+    "model_id": "xiaomi/mimo-v2.6-pro-ultraspeed",
+    "organization": "Xiaomi",
+    "type": "model",
+    "eval_scope": "full",
+    "modalities": ["text", "vision"],
+    "eval_date": "2026-12-29",
+    "runner": "Xiaomi MiMo API (temp=0, thinking=disabled)",
+    "report_file": "mimo_v26_pro_ultraspeed_report.json",
+    "preds_file": "mimo_v26_pro_ultraspeed_preds.jsonl",
+    "notes": "Zero-shot evaluation across all 528 text and 235 multimodal items via Xiaomi MiMo pay-as-you-go API (api.xiaomimimo.com/v1, temp=0, deep-thinking disabled to match leaderboard protocol)."
+  },
+  {
     "id": "random-baseline",
     "name": "Random Baseline (MCQ 1/4)",
     "model_id": "baseline/random-seed-42",
