@@ -4,7 +4,7 @@
     "short_name": "VR-Bench",
     "version": "v1.1",
     "data_cutoff": "2026-12-22",
-    "generated_at": "2026-12-28T17:38:36Z",
+    "generated_at": "2026-12-28T18:23:21Z",
     "repository": "https://github.com/Xinrea/VirtuaReal-Bench",
     "total_questions": 763,
     "total_members": 134,
@@ -3429,6 +3429,259 @@
       "rank_text": 14
     },
     {
+      "id": "mimo-v2.6-pro-ultraspeed",
+      "name": "MiMo V2.6 Pro Ultraspeed",
+      "model_id": "xiaomi/mimo-v2.6-pro-ultraspeed",
+      "organization": "Xiaomi",
+      "type": "model",
+      "eval_scope": "full",
+      "modalities": [
+        "text",
+        "vision"
+      ],
+      "eval_date": "2026-12-29",
+      "runner": "Xiaomi MiMo API (temp=0, thinking=disabled)",
+      "notes": "Zero-shot evaluation across all 528 text and 235 multimodal items via Xiaomi MiMo pay-as-you-go API (api.xiaomimimo.com/v1, temp=0, deep-thinking disabled to match leaderboard protocol).",
+      "overall": {
+        "correct": 234,
+        "answered": 763,
+        "total": 763,
+        "accuracy": 0.3067
+      },
+      "breadth_metrics": {
+        "total_members_tested": 134,
+        "members_with_at_least_1_correct": 121,
+        "member_recall_rate": 0.903,
+        "members_with_100pct_accuracy": 0,
+        "member_mastery_rate": 0.0
+      },
+      "breakdown": {
+        "modality": {
+          "multimodal": {
+            "correct": 68,
+            "total": 235,
+            "accuracy": 0.2894
+          },
+          "text": {
+            "correct": 166,
+            "total": 528,
+            "accuracy": 0.3144
+          }
+        },
+        "question_type": {
+          "multiple_choice": {
+            "correct": 224,
+            "total": 628,
+            "accuracy": 0.3567
+          },
+          "short_answer": {
+            "correct": 10,
+            "total": 135,
+            "accuracy": 0.0741
+          }
+        },
+        "dimension": {
+          "affiliation_generation": {
+            "correct": 43,
+            "total": 134,
+            "accuracy": 0.3209
+          },
+          "appearance_visual": {
+            "correct": 45,
+            "total": 136,
+            "accuracy": 0.3309
+          },
+          "creator_community": {
+            "correct": 8,
+            "total": 30,
+            "accuracy": 0.2667
+          },
+          "cross_member_reasoning": {
+            "correct": 5,
+            "total": 28,
+            "accuracy": 0.1786
+          },
+          "identity_lore": {
+            "correct": 37,
+            "total": 113,
+            "accuracy": 0.3274
+          },
+          "mm_name_to_grid": {
+            "correct": 9,
+            "total": 33,
+            "accuracy": 0.2727
+          },
+          "mm_tachie_to_affiliation": {
+            "correct": 8,
+            "total": 34,
+            "accuracy": 0.2353
+          },
+          "mm_tachie_to_member": {
+            "correct": 51,
+            "total": 168,
+            "accuracy": 0.3036
+          },
+          "name_mapping": {
+            "correct": 17,
+            "total": 47,
+            "accuracy": 0.3617
+          },
+          "profile_attributes": {
+            "correct": 11,
+            "total": 40,
+            "accuracy": 0.275
+          }
+        },
+        "difficulty": {
+          "easy": {
+            "correct": 68,
+            "total": 214,
+            "accuracy": 0.3178
+          },
+          "hard": {
+            "correct": 95,
+            "total": 310,
+            "accuracy": 0.3065
+          },
+          "medium": {
+            "correct": 71,
+            "total": 239,
+            "accuracy": 0.2971
+          }
+        },
+        "target_branch": {
+          "Multi-Branch": {
+            "correct": 0,
+            "total": 3,
+            "accuracy": 0.0
+          },
+          "VirtuaReal Link": {
+            "correct": 53,
+            "total": 152,
+            "accuracy": 0.3487
+          },
+          "VirtuaReal Project": {
+            "correct": 169,
+            "total": 572,
+            "accuracy": 0.2955
+          },
+          "VirtuaReal Star": {
+            "correct": 12,
+            "total": 36,
+            "accuracy": 0.3333
+          }
+        },
+        "target_status": {
+          "Mixed": {
+            "correct": 2,
+            "total": 16,
+            "accuracy": 0.125
+          },
+          "停止活动": {
+            "correct": 12,
+            "total": 45,
+            "accuracy": 0.2667
+          },
+          "已毕业": {
+            "correct": 97,
+            "total": 331,
+            "accuracy": 0.2931
+          },
+          "已解约": {
+            "correct": 8,
+            "total": 19,
+            "accuracy": 0.4211
+          },
+          "已退出": {
+            "correct": 13,
+            "total": 24,
+            "accuracy": 0.5417
+          },
+          "活动中": {
+            "correct": 102,
+            "total": 328,
+            "accuracy": 0.311
+          }
+        }
+      },
+      "extended": {
+        "modality_x_type": {
+          "multimodal_mcq": {
+            "correct": 68,
+            "total": 201,
+            "accuracy": 0.3383
+          },
+          "multimodal_qa": {
+            "correct": 0,
+            "total": 34,
+            "accuracy": 0.0
+          },
+          "text_mcq": {
+            "correct": 156,
+            "total": 427,
+            "accuracy": 0.3653
+          },
+          "text_qa": {
+            "correct": 10,
+            "total": 101,
+            "accuracy": 0.099
+          }
+        },
+        "debut_year": {
+          "2019": {
+            "correct": 64,
+            "total": 161,
+            "accuracy": 0.3975
+          },
+          "2020": {
+            "correct": 43,
+            "total": 150,
+            "accuracy": 0.2867
+          },
+          "2021": {
+            "correct": 33,
+            "total": 141,
+            "accuracy": 0.234
+          },
+          "2022": {
+            "correct": 9,
+            "total": 37,
+            "accuracy": 0.2432
+          },
+          "2023": {
+            "correct": 32,
+            "total": 97,
+            "accuracy": 0.3299
+          },
+          "2024": {
+            "correct": 13,
+            "total": 49,
+            "accuracy": 0.2653
+          },
+          "2025": {
+            "correct": 12,
+            "total": 52,
+            "accuracy": 0.2308
+          },
+          "2026": {
+            "correct": 22,
+            "total": 53,
+            "accuracy": 0.4151
+          }
+        },
+        "mastered_members": [],
+        "zero_hit_members": 13
+      },
+      "run_metadata": {
+        "total_prompt_tokens": 0,
+        "total_completion_tokens": 0,
+        "api_errors": 0,
+        "elapsed_seconds": 0.0
+      },
+      "rank": 14,
+      "rank_text": 16
+    },
+    {
       "id": "mimo-v2.6-flash",
       "name": "MiMo V2.6 Flash",
       "model_id": "xiaomi/mimo-v2.6-flash",
@@ -3678,7 +3931,7 @@
         "api_errors": 0,
         "elapsed_seconds": 0.0
       },
-      "rank": 14,
+      "rank": 15,
       "rank_text": 15
     },
     {
