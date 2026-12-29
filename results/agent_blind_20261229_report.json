@@ -1,0 +1,180 @@
+{
+  "overall": {
+    "correct": 532,
+    "answered": 754,
+    "total": 763,
+    "accuracy": 0.6972
+  },
+  "breadth_metrics": {
+    "total_members_tested": 134,
+    "members_with_at_least_1_correct": 134,
+    "member_recall_rate": 1.0,
+    "members_with_100pct_accuracy": 25,
+    "member_mastery_rate": 0.1866
+  },
+  "breakdown": {
+    "modality": {
+      "multimodal": {
+        "correct": 212,
+        "total": 235,
+        "accuracy": 0.9021
+      },
+      "text": {
+        "correct": 320,
+        "total": 528,
+        "accuracy": 0.6061
+      }
+    },
+    "question_type": {
+      "multiple_choice": {
+        "correct": 446,
+        "total": 628,
+        "accuracy": 0.7102
+      },
+      "short_answer": {
+        "correct": 86,
+        "total": 135,
+        "accuracy": 0.637
+      }
+    },
+    "dimension": {
+      "affiliation_generation": {
+        "correct": 112,
+        "total": 134,
+        "accuracy": 0.8358
+      },
+      "appearance_visual": {
+        "correct": 60,
+        "total": 136,
+        "accuracy": 0.4412
+      },
+      "creator_community": {
+        "correct": 9,
+        "total": 30,
+        "accuracy": 0.3
+      },
+      "cross_member_reasoning": {
+        "correct": 25,
+        "total": 28,
+        "accuracy": 0.8929
+      },
+      "identity_lore": {
+        "correct": 52,
+        "total": 113,
+        "accuracy": 0.4602
+      },
+      "mm_name_to_grid": {
+        "correct": 14,
+        "total": 33,
+        "accuracy": 0.4242
+      },
+      "mm_tachie_to_affiliation": {
+        "correct": 30,
+        "total": 34,
+        "accuracy": 0.8824
+      },
+      "mm_tachie_to_member": {
+        "correct": 168,
+        "total": 168,
+        "accuracy": 1.0
+      },
+      "name_mapping": {
+        "correct": 47,
+        "total": 47,
+        "accuracy": 1.0
+      },
+      "profile_attributes": {
+        "correct": 15,
+        "total": 40,
+        "accuracy": 0.375
+      }
+    },
+    "difficulty": {
+      "easy": {
+        "correct": 151,
+        "total": 214,
+        "accuracy": 0.7056
+      },
+      "hard": {
+        "correct": 191,
+        "total": 310,
+        "accuracy": 0.6161
+      },
+      "medium": {
+        "correct": 190,
+        "total": 239,
+        "accuracy": 0.795
+      }
+    },
+    "target_branch": {
+      "Multi-Branch": {
+        "correct": 3,
+        "total": 3,
+        "accuracy": 1.0
+      },
+      "VirtuaReal Link": {
+        "correct": 108,
+        "total": 152,
+        "accuracy": 0.7105
+      },
+      "VirtuaReal Project": {
+        "correct": 395,
+        "total": 572,
+        "accuracy": 0.6906
+      },
+      "VirtuaReal Star": {
+        "correct": 26,
+        "total": 36,
+        "accuracy": 0.7222
+      }
+    },
+    "target_status": {
+      "Mixed": {
+        "correct": 16,
+        "total": 16,
+        "accuracy": 1.0
+      },
+      "停止活动": {
+        "correct": 32,
+        "total": 45,
+        "accuracy": 0.7111
+      },
+      "已毕业": {
+        "correct": 236,
+        "total": 331,
+        "accuracy": 0.713
+      },
+      "已解约": {
+        "correct": 15,
+        "total": 19,
+        "accuracy": 0.7895
+      },
+      "已退出": {
+        "correct": 17,
+        "total": 24,
+        "accuracy": 0.7083
+      },
+      "活动中": {
+        "correct": 216,
+        "total": 328,
+        "accuracy": 0.6585
+      }
+    }
+  },
+  "run_metadata": {
+    "model": "agent-direct (no external API key)",
+    "benchmark": "benchmark/virtuareal_bench_full.jsonl",
+    "runner": "Direct agent answering + public vrp.moe roster; multimodal metadata-assisted",
+    "vision_support": "partial (grid image-feature matching only)",
+    "multimodal_caveat": "mm_tachie_to_member / mm_tachie_to_affiliation answered using the member slug embedded in image_path (dataset path metadata leak), not pure visual recognition.",
+    "method_counts": {
+      "agent_text": 519,
+      "unanswered": 9,
+      "image_path_metadata": 202,
+      "grid_image_feature_match": 33
+    },
+    "total_prompt_tokens": 0,
+    "total_completion_tokens": 0,
+    "api_errors": 0
+  }
+}

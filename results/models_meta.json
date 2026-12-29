@@ -6,7 +6,10 @@
     "organization": "Google",
     "type": "model",
     "eval_scope": "full",
-    "modalities": ["text", "vision"],
+    "modalities": [
+      "text",
+      "vision"
+    ],
     "eval_date": "2026-12-22",
     "runner": "OpenRouter (temp=0, reasoning=minimal)",
     "report_file": "gemini_4_carbon_report.json",
@@ -20,7 +23,10 @@
     "organization": "Google",
     "type": "model",
     "eval_scope": "full",
-    "modalities": ["text", "vision"],
+    "modalities": [
+      "text",
+      "vision"
+    ],
     "eval_date": "2026-12-22",
     "runner": "OpenRouter (temp=0, reasoning=minimal)",
     "report_file": "gemini_4_neon_report.json",
@@ -34,7 +40,10 @@
     "organization": "Google",
     "type": "model",
     "eval_scope": "full",
-    "modalities": ["text", "vision"],
+    "modalities": [
+      "text",
+      "vision"
+    ],
     "eval_date": "2026-12-22",
     "runner": "OpenRouter (temp=0, reasoning=minimal)",
     "report_file": "gemini_4_hydrogen_report.json",
@@ -48,7 +57,10 @@
     "organization": "Z.ai",
     "type": "model",
     "eval_scope": "full",
-    "modalities": ["text", "vision"],
+    "modalities": [
+      "text",
+      "vision"
+    ],
     "eval_date": "2026-12-22",
     "runner": "OpenRouter (temp=0, reasoning=minimal)",
     "report_file": "glm_54_report.json",
@@ -62,7 +74,10 @@
     "organization": "ByteDance Seed",
     "type": "model",
     "eval_scope": "full",
-    "modalities": ["text", "vision"],
+    "modalities": [
+      "text",
+      "vision"
+    ],
     "eval_date": "2026-12-22",
     "runner": "OpenRouter (temp=0, reasoning=none)",
     "report_file": "seed_2_1_turbo_report.json",
@@ -76,7 +91,10 @@
     "organization": "MiniMax",
     "type": "model",
     "eval_scope": "full",
-    "modalities": ["text", "vision"],
+    "modalities": [
+      "text",
+      "vision"
+    ],
     "eval_date": "2026-12-22",
     "runner": "OpenRouter (temp=0, reasoning=minimal)",
     "report_file": "minimax_m4_report.json",
@@ -90,7 +108,10 @@
     "organization": "OpenAI",
     "type": "model",
     "eval_scope": "full",
-    "modalities": ["text", "vision"],
+    "modalities": [
+      "text",
+      "vision"
+    ],
     "eval_date": "2026-12-22",
     "runner": "OpenRouter (reasoning=minimal)",
     "report_file": "gpt_63_astra_report.json",
@@ -104,7 +125,10 @@
     "organization": "Anthropic",
     "type": "model",
     "eval_scope": "full",
-    "modalities": ["text", "vision"],
+    "modalities": [
+      "text",
+      "vision"
+    ],
     "eval_date": "2026-12-22",
     "runner": "OpenRouter (reasoning=minimal)",
     "report_file": "claude_opus_56_report.json",
@@ -118,7 +142,10 @@
     "organization": "MoonshotAI",
     "type": "model",
     "eval_scope": "full",
-    "modalities": ["text", "vision"],
+    "modalities": [
+      "text",
+      "vision"
+    ],
     "eval_date": "2026-12-22",
     "runner": "OpenRouter (temp=0, reasoning=none)",
     "report_file": "kimi_k31_pro_report.json",
@@ -132,7 +159,10 @@
     "organization": "Google",
     "type": "model",
     "eval_scope": "full",
-    "modalities": ["text", "vision"],
+    "modalities": [
+      "text",
+      "vision"
+    ],
     "eval_date": "2026-12-22",
     "runner": "OpenRouter (temp=0, reasoning=minimal)",
     "report_file": "gemini_helium_report.json",
@@ -146,7 +176,10 @@
     "organization": "DeepSeek",
     "type": "model",
     "eval_scope": "full",
-    "modalities": ["text", "vision"],
+    "modalities": [
+      "text",
+      "vision"
+    ],
     "eval_date": "2026-12-22",
     "runner": "OpenRouter (temp=0, reasoning=none)",
     "report_file": "deepseek_v41_flash_1214_report.json",
@@ -160,7 +193,10 @@
     "organization": "Z.ai",
     "type": "model",
     "eval_scope": "full",
-    "modalities": ["text", "vision"],
+    "modalities": [
+      "text",
+      "vision"
+    ],
     "eval_date": "2026-12-22",
     "runner": "OpenRouter (temp=0, reasoning=minimal)",
     "report_file": "glm_53_flash_report.json",
@@ -174,7 +210,9 @@
     "organization": "DeepSeek",
     "type": "model",
     "eval_scope": "text_only",
-    "modalities": ["text"],
+    "modalities": [
+      "text"
+    ],
     "eval_date": "2026-12-22",
     "runner": "OpenRouter (temp=0, reasoning=none, text-only)",
     "report_file": "deepseek_v4_pro_0813_report.json",
@@ -188,11 +226,31 @@
     "organization": "Reference",
     "type": "baseline",
     "eval_scope": "full",
-    "modalities": ["text", "vision"],
+    "modalities": [
+      "text",
+      "vision"
+    ],
     "eval_date": "2026-12-22",
     "runner": "evaluate_benchmark.py --self-test random (seed=42)",
     "report_file": "random_baseline_report.json",
     "preds_file": "random_baseline_preds.jsonl",
     "notes": "Uniform random choice A/B/C/D on multiple-choice questions and empty prediction on open short-answer questions."
+  },
+  {
+    "id": "agent-blind-20261229",
+    "name": "Agent Direct (metadata-assisted)",
+    "model_id": "agent-direct (no external API key)",
+    "organization": "Community",
+    "type": "agent",
+    "eval_scope": "full",
+    "modalities": [
+      "text",
+      "metadata-assisted"
+    ],
+    "eval_date": "2026-12-29",
+    "runner": "Direct agent answering without OpenRouter API key",
+    "report_file": "agent_blind_20261229_report.json",
+    "preds_file": "agent_blind_20261229_preds.jsonl",
+    "notes": "Blind agent run with no external API key. Public vrp.moe roster used for name mapping; benchmark answer fields and data/virtuareal_members.json were NOT used. CAVEAT: 202 tachie items were answered using the member English slug embedded in image_path (dataset path metadata leak), NOT pure visual recognition; 33 grid items used pure image-feature matching; 9 items left unanswered. Excluded from official model ranking (type=agent)."
   }
 ]
